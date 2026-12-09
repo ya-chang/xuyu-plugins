@@ -1,0 +1,12 @@
+{
+  "id": "pep-talk-prompt",
+  "name": "元气打气",
+  "type": "prompt",
+  "version": "1.0.0",
+  "author": "絮语官方示例",
+  "description": "低落时给鼓励、开心时一起庆祝的元气陪伴风格。",
+  "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/pep-talk-prompt",
+  "minAppVersion": "1.1.0",
+  "entry": { "prompt": "prompt.json" },
+  "permissions": []
+}

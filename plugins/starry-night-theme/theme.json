@@ -1,0 +1,27 @@
+{
+  "name": "星空",
+  "description": "深夜星空配色，深蓝底靛紫主色",
+  "colors": {
+    "primary-color": "#8b9cf7",
+    "primary-hover": "#7486ef",
+    "bg-primary": "#141a2e",
+    "bg-secondary": "#1d2540",
+    "bg-hover": "#252e4d",
+    "bg-nav": "#0f1424",
+    "bg-nav-hover": "#1a2138",
+    "bg-nav-active": "#242d4a",
+    "text-primary": "#e6e9f7",
+    "text-secondary": "#8d95b8",
+    "text-link": "#a5b2ff",
+    "border-color": "#2c3554",
+    "bubble-self": "#3a4580",
+    "bubble-other": "#232c4c",
+    "unread-badge": "#f7748b",
+    "typing-color": "#8d95b8"
+  },
+  "metrics": {
+    "message-gap": "10px",
+    "bubble-radius": "14px",
+    "bubble-padding": "12px"
+  }
+}

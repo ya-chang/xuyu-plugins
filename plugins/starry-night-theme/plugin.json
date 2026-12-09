@@ -1,0 +1,12 @@
+{
+  "id": "starry-night-theme",
+  "name": "星空主题",
+  "type": "theme",
+  "version": "1.0.0",
+  "author": "絮语官方示例",
+  "description": "深夜星空配色：深蓝底、靛紫主色，适合夜里聊天。",
+  "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/starry-night-theme",
+  "minAppVersion": "1.1.0",
+  "entry": { "theme": "theme.json" },
+  "permissions": []
+}

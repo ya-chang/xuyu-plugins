@@ -27,7 +27,8 @@ $MotionPresets = @{
     'speed'           = @('slow', 'normal', 'fast')
 }
 $ForbiddenSnippets = @('url(', 'javascript:', 'expression', 'position', 'z-index', 'transform')
-$AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|README\.md|[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
+# 资源文件可放根目录或 assets/ 一层子目录（与 src-tauri/src/plugin/mod.rs 的 check_archive_entry 一致）
+$AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|README\.md|(assets/)?[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
 
 $errors = @()
 $entries = @()

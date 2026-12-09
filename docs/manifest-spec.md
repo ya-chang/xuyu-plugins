@@ -91,6 +91,7 @@
   - `speed`（节奏）：`slow / normal / fast`
   不写 `motion` 或写 `none` = 不动效，完全向后兼容。
 - `background` / `bubble` / `font` 可选，引用的文件必须在包内。气泡图是九宫格 PNG（`slice` 为图上的边框像素宽，`width` 为渲染边框宽，40~600）；字体只支持 `woff2`。
+- 资源文件（图片/字体）放**根目录**或 `assets/` 一层子目录（如 `assets/chat-bg.png`）均可；隐藏文件、多级目录、白名单之外的扩展名一律拒收。
 - 任何值包含 `url(`、`javascript:`、`expression`、`position`、`z-index`、`transform` 会被直接拒绝。
 
 ## prompt.json（提示词包入口）

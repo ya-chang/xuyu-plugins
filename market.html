@@ -4,209 +4,800 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>絮语 Xuyu · 官方插件市场</title>
-<meta name="description" content="絮语 Xuyu 官方插件市场：主题美化包与提示词能力包，registry.json 清单静态浏览。" />
+<meta name="description" content="絮语 Xuyu 官方插件市场：主题美化包与提示词能力包，在线预览、一键下载。" />
 <style>
   :root {
-    --primary: #5B6CE8;
-    --primary-hover: #4A5AD4;
-    --bg: #F7F8FC;
+    --brand: #5B6CE8;
+    --brand-2: #8B5CF6;
+    --cyan: #22D3EE;
+    --bg: #F4F6FC;
     --card: #FFFFFF;
-    --text: #23263A;
-    --text-2: #6B7089;
-    --border: #E3E6F2;
-    --radius: 14px;
+    --ink: #171A2E;
+    --muted: #666C87;
+    --faint: #9AA0B8;
+    --line: #E7E9F4;
+    --radius: 18px;
+    --shadow-sm: 0 2px 10px rgba(23, 26, 46, .05);
+    --shadow-md: 0 12px 32px rgba(23, 26, 46, .10);
+    --shadow-lg: 0 28px 70px rgba(40, 48, 110, .22);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
-  header h1 { font-size: 26px; letter-spacing: .5px; }
-  header h1 .brand { color: var(--primary); }
-  header .sub { color: var(--text-2); margin-top: 6px; font-size: 14px; }
-  header .sub a { color: var(--primary); text-decoration: none; }
-  header .sub a:hover { text-decoration: underline; }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
 
-  .toolbar {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    margin: 22px 0 18px;
+  /* ============ 顶部导航 ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
   }
-  .tabs { display: flex; gap: 8px; }
-  .tab {
-    border: 1px solid var(--border); background: var(--card); color: var(--text-2);
-    padding: 7px 18px; border-radius: 999px; font-size: 14px; cursor: pointer;
-    transition: all .15s ease;
+  .nav-inner {
+    max-width: 1160px; margin: 0 auto; padding: 0 24px;
+    height: 62px; display: flex; align-items: center; gap: 22px;
   }
-  .tab:hover { border-color: var(--primary); color: var(--primary); }
-  .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .search {
-    flex: 1; min-width: 220px;
-    border: 1px solid var(--border); border-radius: 999px;
-    padding: 8px 18px; font-size: 14px; outline: none; background: var(--card);
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 55%, var(--cyan) 130%);
+    display: grid; place-items: center; color: #fff; font-size: 16px;
+    box-shadow: 0 6px 16px rgba(91,108,232,.35);
   }
-  .search:focus { border-color: var(--primary); }
+  .brand small { font-weight: 600; color: var(--faint); font-size: 12px; letter-spacing: .12em; }
+  .nav-links { display: flex; gap: 4px; margin-left: 8px; }
+  .nav-links a {
+    color: var(--muted); font-size: 14px; font-weight: 500;
+    padding: 7px 13px; border-radius: 999px; transition: all .15s;
+  }
+  .nav-links a:hover { color: var(--brand); background: #EEF0FE; text-decoration: none; }
+  .nav-spacer { flex: 1; }
+  .nav-gh {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 7px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    transition: all .15s;
+  }
+  .nav-gh:hover { border-color: var(--ink); text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
+  /* ============ Hero ============ */
+  .hero { position: relative; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(720px 420px at 12% -8%, rgba(91,108,232,.16), transparent 60%),
+      radial-gradient(640px 420px at 88% 0%, rgba(34,211,238,.14), transparent 60%),
+      radial-gradient(560px 380px at 60% 110%, rgba(139,92,246,.12), transparent 60%);
   }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1160px; margin: 0 auto; padding: 64px 24px 56px;
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); color: var(--brand);
+    font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.15); }
+  .hero h1 { font-size: 42px; line-height: 1.22; font-weight: 800; letter-spacing: -.5px; }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--brand), var(--brand-2) 55%, #0EA5E9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lead { margin-top: 16px; color: var(--muted); font-size: 16.5px; max-width: 480px; }
+  .hero-search {
+    margin-top: 28px; display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 6px 8px 6px 18px; box-shadow: var(--shadow-md); transition: border-color .15s;
+    max-width: 520px;
+  }
+  .hero-search:focus-within { border-color: var(--brand); }
+  .hero-search svg { flex-shrink: 0; color: var(--faint); }
+  .hero-search input {
+    flex: 1; border: 0; outline: 0; font-size: 15px; padding: 10px 0; background: transparent; color: var(--ink);
+  }
+  .hero-search button {
+    border: 0; cursor: pointer; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff; font-weight: 700; font-size: 14.5px; padding: 11px 24px; border-radius: 12px;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .hero-search button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(91,108,232,.35); }
+  .hero-stats { display: flex; gap: 30px; margin-top: 30px; }
+  .hero-stats .stat b { font-size: 24px; font-weight: 800; display: block; line-height: 1.2; }
+  .hero-stats .stat span { font-size: 13px; color: var(--muted); }
+
+  /* Hero 右侧预览手机 */
+  .hero-visual { position: relative; display: grid; place-items: center; min-height: 380px; }
+  .phone {
+    width: 300px; border-radius: 34px; padding: 10px;
+    background: linear-gradient(160deg, #2A2F4A, #141728);
+    box-shadow: var(--shadow-lg); transform: rotate(-2.5deg);
+    transition: transform .4s ease;
+  }
+  .phone:hover { transform: rotate(0deg) translateY(-6px); }
+  .phone-screen { border-radius: 26px; overflow: hidden; background: #fff; }
+  .phone-notch { height: 22px; background: #141728; display: flex; align-items: center; justify-content: center; }
+  .phone-notch::after { content: ""; width: 70px; height: 5px; border-radius: 3px; background: #3A4060; }
+  .phone .chat-mock { height: 330px; }
+  .float-chip {
+    position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 16px; box-shadow: var(--shadow-md); font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px; animation: floaty 5s ease-in-out infinite;
+  }
+  .float-chip.c1 { top: 8%; left: -6%; }
+  .float-chip.c2 { bottom: 10%; right: -4%; animation-delay: 1.6s; }
+  .float-chip .ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ============ 聊天预览 mock（卡片/详情/hero 复用） ============ */
+  .chat-mock { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .chat-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .chat-bg::after { content: ""; position: absolute; inset: 0; background: var(--mock-tint, rgba(255,255,255,.55)); }
+  .chat-bar {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; color: var(--mock-nav-text, #fff); font-size: 11.5px; font-weight: 700;
+    background: var(--mock-nav, #2C3550);
+  }
+  .chat-bar .dots { display: flex; gap: 4px; }
+  .chat-bar .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); }
+  .chat-bar .title { flex: 1; text-align: center; letter-spacing: .5px; }
+  .chat-body { position: relative; z-index: 1; flex: 1; padding: 12px 11px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; }
+  .msg { max-width: 78%; padding: 7px 11px; font-size: 11.5px; line-height: 1.45; border-radius: var(--mock-radius, 14px); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .msg.other { align-self: flex-start; background: var(--mock-other, #fff); color: var(--mock-text, #1E2A44); border-bottom-left-radius: 4px; }
+  .msg.self { align-self: flex-end; background: var(--mock-self, #D8E2FA); color: var(--mock-text, #1E2A44); border-bottom-right-radius: 4px; }
+  .msg .meta { display: block; font-size: 9.5px; opacity: .55; margin-top: 2px; }
+  .chat-input {
+    position: relative; z-index: 1; margin: 0 10px 10px; height: 26px; border-radius: 999px;
+    background: rgba(255,255,255,.85); backdrop-filter: blur(4px);
+    display: flex; align-items: center; padding: 0 12px; font-size: 10px; color: var(--mock-sub, #6B7A99);
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+
+  /* ============ 市场主体 ============ */
+  .market { max-width: 1160px; margin: 0 auto; padding: 30px 24px 70px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.3px; }
+  .section-head .count { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .pills { display: flex; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 5px; border-radius: 999px; box-shadow: var(--shadow-sm); }
+  .pill {
+    border: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600;
+    padding: 7px 18px; border-radius: 999px; cursor: pointer; transition: all .15s;
+  }
+  .pill .n { font-size: 12px; opacity: .65; margin-left: 4px; }
+  .pill:hover { color: var(--brand); }
+  .pill.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: 0 4px 12px rgba(91,108,232,.3); }
+  .pill.active .n { opacity: .85; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s;
+    box-shadow: var(--shadow-sm);
   }
-  .card-top { display: flex; align-items: center; gap: 10px; }
-  .badge {
-    font-size: 12px; padding: 2px 10px; border-radius: 999px; flex-shrink: 0;
+  .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: #D4D9F5; }
+  .card-banner { position: relative; height: 172px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .card-banner .chat-mock { height: 100%; }
+  .card-banner-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .stage-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card-banner .chat-bar { padding: 7px 10px; font-size: 10px; }
+  .card-banner .chat-body { padding: 9px 10px; gap: 6px; }
+  .card-banner .msg { font-size: 10px; padding: 5px 9px; }
+  .card-banner .chat-input { height: 20px; margin: 0 8px 8px; font-size: 9px; }
+  .card-type {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    font-size: 11.5px; font-weight: 700; padding: 3px 11px; border-radius: 999px;
+    backdrop-filter: blur(6px);
   }
-  .badge.theme { background: #EFEBFF; color: #6A4FD8; }
-  .badge.prompt { background: #E2F6EA; color: #2E8B57; }
-  .card h2 { font-size: 17px; line-height: 1.35; }
-  .card .meta { color: var(--text-2); font-size: 12.5px; }
-  .card .desc { font-size: 13.5px; color: var(--text-2); flex: 1; }
-  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
-  .swatch {
-    width: 22px; height: 22px; border-radius: 6px;
-    border: 1px solid rgba(0,0,0,.08);
+  .card-type.theme { background: rgba(106,79,216,.92); color: #fff; }
+  .card-type.prompt { background: rgba(46,139,87,.92); color: #fff; }
+  .card-detail-hint {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    background: rgba(255,255,255,.92); color: var(--ink); font-size: 11.5px; font-weight: 700;
+    padding: 4px 11px; border-radius: 999px; opacity: 0; transform: translateY(4px);
+    transition: all .2s; box-shadow: var(--shadow-sm);
   }
-  .actions { display: flex; gap: 10px; align-items: center; margin-top: 2px; }
-  .btn {
-    background: var(--primary); color: #fff; text-decoration: none;
-    padding: 8px 18px; border-radius: 999px; font-size: 13.5px;
-    transition: background .15s ease;
+  .card:hover .card-detail-hint { opacity: 1; transform: translateY(0); }
+  .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-title-row { display: flex; align-items: center; gap: 9px; }
+  .card-title-row h3 { font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+  .card-ver { font-size: 11.5px; color: var(--faint); background: #F1F3FA; padding: 2px 8px; border-radius: 6px; font-weight: 600; flex-shrink: 0; }
+  .card-author { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .card-desc {
+    font-size: 13.5px; color: var(--muted); line-height: 1.6; flex: 1;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .btn:hover { background: var(--primary-hover); }
-  .link { color: var(--primary); font-size: 13px; text-decoration: none; }
-  .link:hover { text-decoration: underline; }
+  .swatches { display: flex; gap: 6px; align-items: center; }
+  .swatch { width: 20px; height: 20px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+  .swatches .more { font-size: 11.5px; color: var(--faint); margin-left: 2px; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+  .card-cta { font-size: 13px; font-weight: 700; color: var(--brand); display: inline-flex; align-items: center; gap: 4px; }
+  .card:hover .card-cta { gap: 8px; }
+  .card-cta { transition: gap .18s; }
 
-  .state {
-    grid-column: 1 / -1; text-align: center; color: var(--text-2);
-    padding: 48px 0; font-size: 14px;
+  .prompt-banner {
+    height: 172px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    padding: 22px; color: #fff; position: relative; overflow: hidden;
   }
-  footer {
-    margin-top: 40px; color: var(--text-2); font-size: 12.5px;
-    border-top: 1px solid var(--border); padding-top: 16px;
-    display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+  .prompt-banner::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--pb1, #5B6CE8), var(--pb2, #8B5CF6));
   }
-  footer a { color: var(--primary); text-decoration: none; }
+  .prompt-banner::after {
+    content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,.12); right: -50px; top: -60px;
+  }
+  .prompt-banner .q { position: relative; z-index: 1; font-size: 34px; line-height: 1; opacity: .85; font-family: Georgia, serif; }
+  .prompt-banner .txt { position: relative; z-index: 1; font-size: 13.5px; line-height: 1.7; opacity: .95; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .state { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 60px 0; font-size: 14.5px; }
+  .state .spin {
+    width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--brand);
+    border-radius: 50%; margin: 0 auto 14px; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .retry-btn {
+    margin-top: 14px; border: 1px solid var(--brand); background: #fff; color: var(--brand);
+    font-weight: 700; font-size: 14px; padding: 9px 26px; border-radius: 999px; cursor: pointer;
+    transition: all .15s;
+  }
+  .retry-btn:hover { background: var(--brand); color: #fff; }
+
+  /* ============ 详情弹窗 ============ */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100; background: rgba(18,21,40,.55);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: none; align-items: flex-start; justify-content: center; padding: 46px 20px;
+    overflow-y: auto; animation: fadeIn .2s ease;
+  }
+  .modal-overlay.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: #fff; border-radius: 22px; width: 100%; max-width: 940px;
+    box-shadow: var(--shadow-lg); overflow: hidden; animation: popIn .28s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px; z-index: 5;
+    width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.92); color: var(--ink); font-size: 18px; font-weight: 700;
+    box-shadow: var(--shadow-md); display: grid; place-items: center; transition: transform .15s;
+  }
+  .modal-close:hover { transform: rotate(90deg); }
+  .modal-stage { position: relative; height: 320px; }
+  .modal-stage .chat-mock { height: 100%; }
+  .modal-stage .chat-bar { padding: 12px 16px; font-size: 13px; }
+  .modal-stage .chat-body { padding: 18px 16px; gap: 10px; }
+  .modal-stage .msg { font-size: 13.5px; padding: 9px 14px; }
+  .modal-stage .chat-input { height: 34px; margin: 0 16px 16px; font-size: 12px; }
+  .modal-stage .stage-tag {
+    position: absolute; left: 18px; top: 16px; z-index: 2;
+    font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,.35);
+    padding: 4px 12px; border-radius: 999px; backdrop-filter: blur(4px);
+  }
+  .modal-body { padding: 26px 30px 30px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; }
+  .modal-info h2 { font-size: 26px; font-weight: 800; letter-spacing: -.3px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .modal-info .meta-line { color: var(--muted); font-size: 13.5px; margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .modal-info .meta-line b { color: var(--ink); font-weight: 600; }
+  .modal-info .desc-full { margin-top: 16px; font-size: 14.5px; color: #3D425C; line-height: 1.8; }
+  .info-block { margin-top: 20px; }
+  .info-block h4 { font-size: 12.5px; font-weight: 700; color: var(--faint); letter-spacing: .1em; margin-bottom: 10px; }
+  .palette { display: flex; flex-wrap: wrap; gap: 8px; }
+  .palette .chip { display: flex; align-items: center; gap: 7px; background: #F6F7FC; border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px 5px 6px; font-size: 11.5px; color: var(--muted); }
+  .palette .chip i { width: 18px; height: 18px; border-radius: 6px; border: 1px solid rgba(0,0,0,.1); flex-shrink: 0; }
+  .palette .chip code { font-family: Consolas, monospace; font-size: 11px; color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 12px; font-weight: 600; background: #EEF0FE; color: var(--brand); padding: 4px 12px; border-radius: 999px; }
+  .assets { display: flex; gap: 10px; flex-wrap: wrap; }
+  .asset { width: 96px; }
+  .asset .thumb {
+    width: 96px; height: 64px; border-radius: 10px; border: 1px solid var(--line);
+    overflow: hidden; background: #F1F3FA; display: grid; place-items: center;
+  }
+  .asset .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .asset span { display: block; font-size: 10.5px; color: var(--faint); text-align: center; margin-top: 4px; }
+  .modal-side { display: flex; flex-direction: column; gap: 14px; }
+  .download-card {
+    background: linear-gradient(160deg, #F4F6FF, #F8F5FF); border: 1px solid #E2E6FB;
+    border-radius: 16px; padding: 20px;
+  }
+  .download-card .ver { font-size: 13px; color: var(--muted); }
+  .download-card .ver b { color: var(--ink); font-size: 15px; }
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    margin-top: 14px; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 13px;
+    border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 10px 24px rgba(91,108,232,.32);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(91,108,232,.42); text-decoration: none; color: #fff; }
+  .btn-ghost {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    background: #fff; color: var(--ink); font-weight: 600; font-size: 14px; padding: 11px 20px;
+    border-radius: 13px; border: 1.5px solid var(--line); cursor: pointer; transition: all .15s;
+  }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+  .install-hint { font-size: 12px; color: var(--faint); line-height: 1.7; text-align: center; }
+  .install-hint code { background: #F1F3FA; padding: 1px 6px; border-radius: 5px; font-size: 11px; }
+
+  /* ============ 页脚 ============ */
+  footer { border-top: 1px solid var(--line); background: #fff; }
+  .footer-inner {
+    max-width: 1160px; margin: 0 auto; padding: 34px 24px;
+    display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center;
+    color: var(--muted); font-size: 13px;
+  }
+  .footer-inner .links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .footer-inner .links a { color: var(--muted); }
+  .footer-inner .links a:hover { color: var(--brand); }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 44px 24px 40px; }
+    .hero-visual { min-height: 340px; }
+    .float-chip.c1 { left: 0; } .float-chip.c2 { right: 0; }
+    .hero h1 { font-size: 32px; }
+    .modal-body { grid-template-columns: 1fr; gap: 20px; padding: 22px 20px 24px; }
+    .nav-links { display: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1><span class="brand">絮语 Xuyu</span> · 官方插件市场</h1>
-    <div class="sub">
-      主题美化包与提示词能力包，只读 <code>registry.json</code> 清单，不执行任何代码。
-      清单与插件包由 <a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">ya-chang/xuyu-plugins</a>
-      构建同步，本页与 GitHub Pages 版内容一致。
-    </div>
-  </header>
 
-  <div class="toolbar">
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-type="all">全部</button>
-      <button class="tab" data-type="theme">美化</button>
-      <button class="tab" data-type="prompt">能力</button>
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">絮</span>
+      <span>絮语 Xuyu <small>PLUGINS</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="https://xuyu.lxi.be/">官方发布页</a>
+      <a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">插件仓库</a>
+      <a href="https://github.com/ya-chang/xuyu-plugins/issues" target="_blank" rel="noopener">提交插件</a>
     </div>
-    <input class="search" id="search" type="search" placeholder="搜索名称 / 描述 / 作者" />
+    <div class="nav-spacer"></div>
+    <a class="nav-gh" href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
   </div>
+</nav>
 
-  <div class="grid" id="grid"><div class="state">正在加载插件清单…</div></div>
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge"><span class="dot"></span>官方插件市场 · 免费开源</span>
+      <h1>给絮语换个<span class="grad">心情</span><br/>主题与能力包一键装</h1>
+      <p class="lead">精选主题美化包与提示词能力包，在线预览真实效果，下载后在絮语主程序的插件中心一键安装。</p>
+      <div class="hero-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="heroSearch" type="search" placeholder="搜索插件名称、描述或作者…" />
+        <button id="heroSearchBtn" type="button">搜索</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b id="statTotal">—</b><span>插件总数</span></div>
+        <div class="stat"><b id="statTheme">—</b><span>主题美化</span></div>
+        <div class="stat"><b id="statPrompt">—</b><span>提示词能力</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="chat-mock" id="heroMock"></div>
+        </div>
+      </div>
+      <div class="float-chip c1"><span class="ic" style="background:#EFEBFF;color:#6A4FD8">🎨</span>实时配色预览</div>
+      <div class="float-chip c2"><span class="ic" style="background:#E2F6EA;color:#2E8B57">⚡</span>一键安装</div>
+    </div>
+  </div>
+</header>
 
-  <footer>
-    <span>清单更新时间：<span id="updated">—</span></span>
-    <span>
-      絮语主程序：<a href="https://github.com/ya-chang/xuyu" target="_blank" rel="noopener">ya-chang/xuyu</a>
-      · 提交插件：<a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">插件仓库</a>
-    </span>
-  </footer>
+<!-- ===== 市场列表 ===== -->
+<main class="market">
+  <div class="section-head">
+    <div>
+      <h2>全部插件</h2>
+      <div class="count" id="resultCount">正在加载…</div>
+    </div>
+    <div class="pills" id="pills">
+      <button class="pill active" data-type="all">全部<span class="n" id="nAll"></span></button>
+      <button class="pill" data-type="theme">美化<span class="n" id="nTheme"></span></button>
+      <button class="pill" data-type="prompt">能力<span class="n" id="nPrompt"></span></button>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <div class="state"><div class="spin"></div>正在加载插件清单…</div>
+  </div>
+</main>
+
+<!-- ===== 详情弹窗 ===== -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="插件详情">
+  <div class="modal" id="modal" style="position:relative">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <div id="modalContent"></div>
+  </div>
 </div>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="footer-inner">
+    <span>清单更新时间：<span id="updated">—</span> · 本页为静态浏览页，插件包由絮语主程序校验安装</span>
+    <div class="links">
+      <a href="https://xuyu.lxi.be/">官方发布页</a>
+      <a href="https://github.com/ya-chang/xuyu" target="_blank" rel="noopener">絮语主程序</a>
+      <a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">插件仓库</a>
+    </div>
+  </div>
+</footer>
 
 <script>
 (function () {
-  var TYPE_LABEL = { theme: '美化', prompt: '能力' };
-  var state = { type: 'all', search: '', plugins: [] };
+  'use strict';
+
+  var TYPE_LABEL = { theme: '美化主题', prompt: '提示词能力' };
+  var SOURCES = [
+    './registry.json',
+    'https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/registry.json',
+    'https://ya-chang.github.io/xuyu-plugins/registry.json'
+  ];
+  var state = { type: 'all', search: '', plugins: [], loaded: false };
+
   var grid = document.getElementById('grid');
+  var overlay = document.getElementById('modalOverlay');
+  var modalContent = document.getElementById('modalContent');
 
   function esc(text) {
     return String(text == null ? '' : text)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  function byId(id) {
+    for (var i = 0; i < state.plugins.length; i++) {
+      if (state.plugins[i].id === id) return state.plugins[i];
+    }
+    return null;
+  }
+
+  /* ---------- 聊天预览 mock（用插件色板实时渲染） ---------- */
+  function chatMock(entry, large) {
+    var c = (entry.preview && entry.preview.colors) || {};
+    var bg = c['bg-primary'] || '#F2F4FB';
+    var bg2 = c['bg-secondary'] || bg;
+    var nav = c['bg-nav'] || '#2C3550';
+    var navText = c['text-primary'] || '#FFFFFF';
+    var self = c['bubble-self'] || '#D8E2FA';
+    var other = c['bubble-other'] || '#FFFFFF';
+    var text = c['text-primary'] || '#1E2A44';
+    var sub = c['text-secondary'] || '#6B7A99';
+    var radius = (entry.preview && entry.preview.metrics && entry.preview.metrics['bubble-radius']) || '14px';
+    var bgImg = entry.type === 'theme' ? 'plugins/' + encodeURIComponent(entry.id) + '/chat-bg.jpg' : '';
+    var tint = entry.type === 'theme' ? 'rgba(255,255,255,.42)' : 'rgba(255,255,255,.55)';
+
+    var bgLayer = bgImg
+      ? '<div class="chat-bg" style="background-image:url(\'' + bgImg + '\');--mock-tint:' + tint + '"></div>'
+      : '<div class="chat-bg" style="background:linear-gradient(160deg,' + bg + ',' + bg2 + ');--mock-tint:transparent"></div>';
+
+    var msgs = large
+      ? [
+          { who: 'other', text: '在吗？今晚的星空主题换好了吗', time: '20:14' },
+          { who: 'self', text: '换好了，你看这个霓虹青，是不是很有赛博感 ✨', time: '20:15' },
+          { who: 'other', text: '哇，气泡都在发光，太好看了吧', time: '20:15' },
+          { who: 'self', text: '还有扫描线动画，等下给你看动效', time: '20:16' }
+        ]
+      : [
+          { who: 'other', text: '在吗？', time: '' },
+          { who: 'self', text: '今晚一起看星星吗 ✨', time: '' },
+          { who: 'other', text: '好啊，就用这个主题', time: '' }
+        ];
+
+    var bubbles = msgs.map(function (m) {
+      return '<div class="msg ' + m.who + '">' + esc(m.text) +
+        (m.time ? '<span class="meta">' + m.time + '</span>' : '') + '</div>';
+    }).join('');
+
+    return '<div class="chat-mock" style="--mock-nav:' + nav + ';--mock-nav-text:' + navText +
+      ';--mock-self:' + self + ';--mock-other:' + other + ';--mock-text:' + text +
+      ';--mock-sub:' + sub + ';--mock-radius:' + radius + '">' +
+      bgLayer +
+      '<div class="chat-bar"><span class="dots"><i></i><i></i><i></i></span>' +
+      '<span class="title">絮语 · 聊天预览</span><span style="width:34px"></span></div>' +
+      '<div class="chat-body">' + bubbles + '</div>' +
+      '<div class="chat-input">输入消息…</div>' +
+    '</div>';
+  }
+
+  function promptBanner(entry) {
+    var hue = entry.id.length * 37 % 360;
+    var pb1 = 'hsl(' + hue + ',62%,58%)';
+    var pb2 = 'hsl(' + ((hue + 46) % 360) + ',60%,52%)';
+    return '<div class="prompt-banner" style="--pb1:' + pb1 + ';--pb2:' + pb2 + '">' +
+      '<span class="q">“</span>' +
+      '<span class="txt">' + esc(entry.description || entry.name) + '</span>' +
+    '</div>';
+  }
+
+  /* registry.image 优先作预览图；加载失败按 LXI → raw → Pages 镜像换源 */
+  function mirrorChain(url) {
+    try {
+      var parsed = new URL(url, location.href);
+      var path = '';
+      if (parsed.host === 'xuyu.lxi.be') {
+        path = parsed.pathname;
+      } else if (parsed.host === 'ya-chang.github.io' && parsed.pathname.indexOf('/xuyu-plugins') === 0) {
+        path = parsed.pathname.slice('/xuyu-plugins'.length);
+      } else if (parsed.host === 'raw.githubusercontent.com' && parsed.pathname.indexOf('/ya-chang/xuyu-plugins/main') === 0) {
+        path = parsed.pathname.slice('/ya-chang/xuyu-plugins/main'.length);
+      } else {
+        return [url];
+      }
+      return [
+        'https://xuyu.lxi.be' + path,
+        'https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main' + path,
+        'https://ya-chang.github.io/xuyu-plugins' + path
+      ];
+    } catch (e) {
+      return [url];
+    }
+  }
+
+  window.__xuyuImgFallback = function (img) {
+    var chain = mirrorChain(img.getAttribute('data-src') || img.src);
+    var next = parseInt(img.getAttribute('data-try') || '0', 10) + 1;
+    if (next < chain.length) {
+      img.setAttribute('data-try', String(next));
+      img.src = chain[next];
+    } else {
+      img.style.visibility = 'hidden';
+    }
+  };
+
+  function coverImg(entry, cls) {
+    return '<img class="' + cls + '" src="' + esc(entry.image) + '" alt="' + esc(entry.name) + ' 预览图" ' +
+      'data-try="0" data-src="' + esc(entry.image) + '" loading="lazy" onerror="window.__xuyuImgFallback(this)" />';
+  }
+
+  function cardBanner(entry) {
+    if (entry.image) return coverImg(entry, 'card-banner-img');
+    if (entry.type === 'theme') return chatMock(entry, false);
+    return promptBanner(entry);
+  }
+
+  /* ---------- 列表渲染 ---------- */
   function matches(entry) {
     if (state.type !== 'all' && entry.type !== state.type) return false;
     if (!state.search) return true;
-    var key = (entry.name + ' ' + (entry.description || '') + ' ' + (entry.author || '')).toLowerCase();
+    var key = (entry.name + ' ' + (entry.description || '') + ' ' + (entry.author || '') + ' ' + (entry.id || '')).toLowerCase();
     return key.indexOf(state.search.toLowerCase()) !== -1;
   }
 
-  function render() {
+  function swatchesHtml(entry) {
+    var c = entry.preview && entry.preview.colors;
+    if (!c) return '';
+    var keys = ['primary-color', 'bg-primary', 'bubble-self', 'bubble-other', 'text-primary', 'unread-badge'];
+    var shown = keys.filter(function (k) { return typeof c[k] === 'string'; }).slice(0, 5);
+    if (!shown.length) return '';
+    return '<div class="swatches">' + shown.map(function (k) {
+      return '<span class="swatch" style="background:' + esc(c[k]) + '" title="' + esc(k) + '"></span>';
+    }).join('') + '<span class="more">+' + (Object.keys(c).length - shown.length) + ' 色</span></div>';
+  }
+
+  function renderGrid() {
     var list = state.plugins.filter(matches);
+    document.getElementById('resultCount').textContent =
+      '共 ' + list.length + ' 个插件' + (state.search ? '（搜索：“' + state.search + '”）' : '');
+    if (!state.loaded) return;
     if (list.length === 0) {
       grid.innerHTML = '<div class="state">' +
-        (state.plugins.length === 0 ? '清单为空或加载失败，请稍后重试。' : '没有匹配的插件。') + '</div>';
+        (state.plugins.length === 0 ? '清单为空或加载失败，请稍后重试。' : '没有匹配的插件，换个关键词试试。') +
+        '</div>';
       return;
     }
     grid.innerHTML = list.map(function (entry) {
-      var preview = entry.preview && entry.preview.colors ? entry.preview.colors : null;
-      var swatches = '';
-      if (preview) {
-        var keys = ['primary-color', 'bg-primary', 'bubble-self', 'bubble-other', 'text-primary'];
-        swatches = '<div class="swatches">' + keys.filter(function (k) {
-          return typeof preview[k] === 'string';
-        }).slice(0, 5).map(function (k) {
-          return '<span class="swatch" style="background:' + esc(preview[k]) + '" title="' + esc(k) + '"></span>';
-        }).join('') + '</div>';
-      }
-      return '<div class="card">' +
-        '<div class="card-top"><span class="badge ' + esc(entry.type) + '">' +
-          esc(TYPE_LABEL[entry.type] || entry.type) + '</span>' +
-        '<h2>' + esc(entry.name) + '</h2></div>' +
-        '<div class="meta">v' + esc(entry.version) +
-          (entry.author ? ' · ' + esc(entry.author) : '') + '</div>' +
-        '<div class="desc">' + esc(entry.description || '暂无描述') + '</div>' +
-        swatches +
-        '<div class="actions">' +
-          '<a class="btn" href="' + esc(entry.downloadUrl) + '" download>下载 .xuyu-plugin</a>' +
-          (entry.homepage ? '<a class="link" href="' + esc(entry.homepage) + '" target="_blank" rel="noopener">主页</a>' : '') +
+      return '<article class="card" data-id="' + esc(entry.id) + '" tabindex="0" role="button" aria-label="查看 ' + esc(entry.name) + ' 详情">' +
+        '<div class="card-banner">' +
+          '<span class="card-type ' + esc(entry.type) + '">' + esc(TYPE_LABEL[entry.type] || entry.type) + '</span>' +
+          cardBanner(entry) +
+          '<span class="card-detail-hint">查看详情 →</span>' +
         '</div>' +
-      '</div>';
+        '<div class="card-body">' +
+          '<div class="card-title-row"><h3>' + esc(entry.name) + '</h3><span class="card-ver">v' + esc(entry.version) + '</span></div>' +
+          '<div class="card-author">作者：' + esc(entry.author || '未知') + '</div>' +
+          '<div class="card-desc">' + esc(entry.description || '暂无描述') + '</div>' +
+          swatchesHtml(entry) +
+          '<div class="card-foot"><span class="card-cta">查看详情</span>' +
+            (entry.homepage ? '<a class="card-cta" style="color:var(--faint)" href="' + esc(entry.homepage) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">主页 ↗</a>' : '') +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    Array.prototype.forEach.call(grid.querySelectorAll('.card'), function (card) {
+      card.addEventListener('click', function () { openDetail(card.getAttribute('data-id')); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(card.getAttribute('data-id')); }
+      });
+    });
+  }
+
+  /* ---------- 详情弹窗 ---------- */
+  function motionTags(entry) {
+    var m = entry.preview && entry.preview.motion;
+    if (!m) return '';
+    var labels = { 'bubble-enter': '气泡入场', toggle: '开关动效', 'background-flow': '背景流动', speed: '动效速度' };
+    return Object.keys(m).map(function (k) {
+      return '<span class="tag">' + esc(labels[k] || k) + '：' + esc(m[k]) + '</span>';
     }).join('');
   }
 
-  document.getElementById('tabs').addEventListener('click', function (event) {
-    var button = event.target.closest('.tab');
-    if (!button) return;
-    state.type = button.getAttribute('data-type');
-    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (tab) {
-      tab.classList.toggle('active', tab === button);
+  function paletteHtml(entry) {
+    var c = entry.preview && entry.preview.colors;
+    if (!c) return '';
+    var keys = Object.keys(c);
+    return '<div class="palette">' + keys.map(function (k) {
+      return '<span class="chip"><i style="background:' + esc(c[k]) + '"></i>' + esc(k) + ' <code>' + esc(c[k]) + '</code></span>';
+    }).join('') + '</div>';
+  }
+
+  function assetsHtml(entry) {
+    if (entry.type !== 'theme') return '';
+    var base = 'plugins/' + encodeURIComponent(entry.id) + '/';
+    var assets = [
+      { file: 'chat-bg.jpg', label: '聊天背景' },
+      { file: 'bubble-self.png', label: '自己气泡' },
+      { file: 'bubble-other.png', label: '对方气泡' }
+    ];
+    return '<div class="assets">' + assets.map(function (a) {
+      return '<div class="asset"><div class="thumb"><img src="' + base + a.file + '" alt="' + esc(a.label) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div><span>' + esc(a.label) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function openDetail(id) {
+    var entry = byId(id);
+    if (!entry) return;
+    var isTheme = entry.type === 'theme';
+    var stage = entry.image ? coverImg(entry, 'stage-img') : (isTheme ? chatMock(entry, true) : promptBanner(entry));
+    modalContent.innerHTML =
+      '<div class="modal-stage">' +
+        '<span class="stage-tag">' + esc(TYPE_LABEL[entry.type] || entry.type) + ' · v' + esc(entry.version) + '</span>' +
+        stage +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="modal-info">' +
+          '<h2>' + esc(entry.name) +
+            '<span class="card-ver" style="font-size:13px">v' + esc(entry.version) + '</span></h2>' +
+          '<div class="meta-line">' +
+            '<span>作者：<b>' + esc(entry.author || '未知') + '</b></span>' +
+            '<span>类型：<b>' + esc(TYPE_LABEL[entry.type] || entry.type) + '</b></span>' +
+            '<span>插件 ID：<b>' + esc(entry.id) + '</b></span>' +
+          '</div>' +
+          '<p class="desc-full">' + esc(entry.description || '暂无描述') + '</p>' +
+          (isTheme && entry.preview && entry.preview.colors ? '<div class="info-block"><h4>配色方案</h4>' + paletteHtml(entry) + '</div>' : '') +
+          (isTheme && entry.preview && entry.preview.motion ? '<div class="info-block"><h4>动效参数</h4><div class="tags">' + motionTags(entry) + '</div></div>' : '') +
+          (isTheme ? '<div class="info-block"><h4>预览素材</h4>' + assetsHtml(entry) + '</div>' : '') +
+        '</div>' +
+        '<div class="modal-side">' +
+          '<div class="download-card">' +
+            '<div class="ver">版本 <b>v' + esc(entry.version) + '</b> · ' + esc(TYPE_LABEL[entry.type] || entry.type) + '</div>' +
+            '<a class="btn-primary" href="' + esc(entry.downloadUrl) + '" download>' +
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>' +
+              '下载 .xuyu-plugin' +
+            '</a>' +
+            (entry.homepage ? '<a class="btn-ghost" href="' + esc(entry.homepage) + '" target="_blank" rel="noopener">查看插件主页 ↗</a>' : '') +
+          '</div>' +
+          '<p class="install-hint">下载后打开絮语主程序 → <code>插件中心</code> → <code>安装本地插件</code> 选择该文件即可。</p>' +
+        '</div>' +
+      '</div>';
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (location.hash !== '#/plugin/' + entry.id) history.replaceState(null, '', '#/plugin/' + entry.id);
+  }
+
+  function closeDetail() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (location.hash.indexOf('#/plugin/') === 0) history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeDetail);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDetail(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeDetail(); });
+
+  /* ---------- 筛选 / 搜索 ---------- */
+  document.getElementById('pills').addEventListener('click', function (e) {
+    var btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.type = btn.getAttribute('data-type');
+    Array.prototype.forEach.call(document.querySelectorAll('.pill'), function (p) {
+      p.classList.toggle('active', p === btn);
     });
-    render();
+    renderGrid();
   });
 
-  document.getElementById('search').addEventListener('input', function (event) {
-    state.search = event.target.value.trim();
-    render();
-  });
-
-  fetch('./registry.json', { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    })
-    .then(function (data) {
-      state.plugins = Array.isArray(data.plugins) ? data.plugins : [];
-      document.getElementById('updated').textContent = data.updated || '—';
-      render();
-    })
-    .catch(function () {
-      grid.innerHTML = '<div class="state">插件清单加载失败，请稍后重试或前往 ' +
-        '<a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">GitHub 仓库</a> 查看。</div>';
+  function bindSearch(inputId) {
+    var input = document.getElementById(inputId);
+    input.addEventListener('input', function () {
+      state.search = input.value.trim();
+      var other = inputId === 'heroSearch' ? document.getElementById('searchInput') : document.getElementById('heroSearch');
+      if (other && other.value !== input.value) other.value = input.value;
+      renderGrid();
     });
+  }
+  bindSearch('heroSearch');
+
+  /* ---------- 数据加载（LXI → raw → Pages 兜底） ---------- */
+  function fetchWithTimeout(url, ms) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, ms);
+    return fetch(url, { cache: 'no-store', signal: controller.signal }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).catch(function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function load() {
+    grid.innerHTML = '<div class="state"><div class="spin"></div>正在加载插件清单…</div>';
+    var chain = SOURCES.slice();
+    function tryNext() {
+      if (!chain.length) {
+        state.loaded = true;
+        grid.innerHTML = '<div class="state">插件清单加载失败，可能是网络无法访问市场源。<br/>' +
+          '请稍后重试，或直接前往 <a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">GitHub 插件仓库</a> 查看。<br/>' +
+          '<button class="retry-btn" id="retryBtn">重新加载</button></div>';
+        var rb = document.getElementById('retryBtn');
+        if (rb) rb.addEventListener('click', load);
+        return;
+      }
+      var url = chain.shift();
+      fetchWithTimeout(url, 9000).then(function (data) {
+        state.plugins = Array.isArray(data.plugins) ? data.plugins : [];
+        state.loaded = true;
+        document.getElementById('updated').textContent = data.updated || '—';
+        var themes = state.plugins.filter(function (p) { return p.type === 'theme'; }).length;
+        var prompts = state.plugins.length - themes;
+        document.getElementById('statTotal').textContent = state.plugins.length;
+        document.getElementById('statTheme').textContent = themes;
+        document.getElementById('statPrompt').textContent = prompts;
+        document.getElementById('nAll').textContent = state.plugins.length;
+        document.getElementById('nTheme').textContent = themes;
+        document.getElementById('nPrompt').textContent = prompts;
+        renderGrid();
+        renderHeroMock();
+        if (location.hash.indexOf('#/plugin/') === 0) {
+          var id = location.hash.slice('#/plugin/'.length);
+          if (byId(id)) openDetail(id);
+        }
+      }).catch(function () { tryNext(); });
+    }
+    tryNext();
+  }
+
+  function renderHeroMock() {
+    var featured = state.plugins.filter(function (p) { return p.type === 'theme'; })[0] || state.plugins[0];
+    var el = document.getElementById('heroMock');
+    if (featured) el.innerHTML = chatMock(featured, true);
+  }
+
+  load();
 })();
 </script>
 </body>

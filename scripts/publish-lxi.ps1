@@ -39,6 +39,13 @@ if (-not $Files) {
     foreach ($pack in (Get-ChildItem -LiteralPath (Join-Path $root 'dist') -Filter '*.xuyu-plugin' -File)) {
         $Files[$pack.FullName] = "dist/$($pack.Name)"
     }
+    # 插件预览图（registry.json 的 image 字段指向 previews/<id>.jpg）
+    $previewsDir = Join-Path $root 'previews'
+    if (Test-Path -LiteralPath $previewsDir) {
+        foreach ($img in (Get-ChildItem -LiteralPath $previewsDir -File)) {
+            $Files[$img.FullName] = "previews/$($img.Name)"
+        }
+    }
 }
 
 $remoteRoot = ($cred.webRoot -replace '/$', '')

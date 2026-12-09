@@ -1,6 +1,6 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-09T12:16:16Z",
+  "updated": "2026-12-09T13:58:42Z",
   "plugins": [
     {
       "id": "cyber-neon-theme",
@@ -11,6 +11,7 @@
       "description": "深空底色上的霓虹青与品红，带扫描线与能量脉冲。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/cyber-neon-theme",
       "downloadUrl": "https://xuyu.lxi.be/dist/cyber-neon-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/cyber-neon-theme.jpg",
       "preview": {
         "colors": {
           "primary-color": "#00E5FF",
@@ -52,6 +53,7 @@
       "description": "粉桃与薄荷的Q弹糖果色，气泡撞壁会晃，治愈系。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/jelly-theme",
       "downloadUrl": "https://xuyu.lxi.be/dist/jelly-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/jelly-theme.jpg",
       "preview": {
         "colors": {
           "primary-color": "#FF85A2",
@@ -93,6 +95,7 @@
       "description": "蓝紫极光上的磨砂玻璃质感，轻盈透光，流光掠影。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/liquid-glass-theme",
       "downloadUrl": "https://xuyu.lxi.be/dist/liquid-glass-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/liquid-glass-theme.jpg",
       "preview": {
         "colors": {
           "primary-color": "#5B6CE8",
@@ -134,6 +137,7 @@
       "description": "暖米色纸张与墨色文字，安静克制的阅读感。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/paper-minimal-theme",
       "downloadUrl": "https://xuyu.lxi.be/dist/paper-minimal-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/paper-minimal-theme.jpg",
       "preview": {
         "colors": {
           "primary-color": "#8C6A4A",
@@ -174,7 +178,8 @@
       "author": "絮语官方示例",
       "description": "低落时给鼓励、开心时一起庆祝的元气陪伴风格。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/pep-talk-prompt",
-      "downloadUrl": "https://xuyu.lxi.be/dist/pep-talk-prompt-1.0.0.xuyu-plugin"
+      "downloadUrl": "https://xuyu.lxi.be/dist/pep-talk-prompt-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/pep-talk-prompt.jpg"
     },
     {
       "id": "slow-warm-prompt",
@@ -184,7 +189,8 @@
       "author": "絮语官方示例",
       "description": "节奏更慢、更会倾听的陪伴型提示词规则。",
       "homepage": "",
-      "downloadUrl": "https://xuyu.lxi.be/dist/slow-warm-prompt-1.0.0.xuyu-plugin"
+      "downloadUrl": "https://xuyu.lxi.be/dist/slow-warm-prompt-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/slow-warm-prompt.jpg"
     },
     {
       "id": "starry-night-theme",
@@ -195,6 +201,7 @@
       "description": "深夜星空配色：深蓝底、靛紫主色，适合夜里聊天。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/starry-night-theme",
       "downloadUrl": "https://xuyu.lxi.be/dist/starry-night-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/starry-night-theme.jpg",
       "preview": {
         "colors": {
           "primary-color": "#8b9cf7",
@@ -230,6 +237,7 @@
       "description": "暖橙晨光配色，柔和圆角气泡，更松弛的行距。",
       "homepage": "",
       "downloadUrl": "https://xuyu.lxi.be/dist/sunrise-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/sunrise-theme.jpg",
       "preview": {
         "colors": {
           "primary-color": "#e8833a",

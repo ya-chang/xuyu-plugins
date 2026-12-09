@@ -147,6 +147,15 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
         homepage    = [string]$m.homepage
         downloadUrl = "$RepoRawBase/dist/$id-$($m.version).xuyu-plugin"
     }
+    # 预览图（previews/<id>.jpg|png|webp）自动写进 registry 的 image 字段，
+    # 客户端插件卡片 / 详情弹窗和 market.html 都用它做封面
+    foreach ($ext in @('jpg', 'png', 'webp')) {
+        $imgPath = Join-Path $root "previews/$id.$ext"
+        if (Test-Path -LiteralPath $imgPath) {
+            $entry.image = "$RepoRawBase/previews/$id.$ext"
+            break
+        }
+    }
     if ($null -ne $preview) { $entry.preview = $preview }
     $entries += $entry
 }

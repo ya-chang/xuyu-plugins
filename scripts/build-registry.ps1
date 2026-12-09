@@ -1,4 +1,4 @@
-# 校验 plugins/ 全部插件，构建 dist/*.moli-plugin，并重新生成 registry.json。
+# 校验 plugins/ 全部插件，构建 dist/*.xuyu-plugin，并重新生成 registry.json。
 # 用法：
 #   pwsh scripts/build-registry.ps1                # 校验 + 构建 + 生成清单
 #   pwsh scripts/build-registry.ps1 -ValidateOnly  # 只校验
@@ -86,7 +86,7 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
 
     if (-not $ValidateOnly) {
         New-Item -ItemType Directory -Force -Path $distDir | Out-Null
-        $packName = "$id-$($m.version).moli-plugin"
+        $packName = "$id-$($m.version).xuyu-plugin"
         $tmpZip = Join-Path $env:TEMP "$id-$($m.version)-$([guid]::NewGuid().ToString('N')).zip"
         $names = Get-ChildItem -LiteralPath $dir.FullName -Recurse -File | ForEach-Object {
             $_.FullName.Substring($dir.FullName.Length + 1) -replace '\\', '/'
@@ -104,7 +104,7 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
         author      = [string]$m.author
         description = [string]$m.description
         homepage    = [string]$m.homepage
-        downloadUrl = "$RepoRawBase/dist/$id-$($m.version).moli-plugin"
+        downloadUrl = "$RepoRawBase/dist/$id-$($m.version).xuyu-plugin"
     }
 }
 

@@ -2,7 +2,7 @@
 
 「絮语 Xuyu」官方插件社区仓库。主题包、提示词包在这里提交，审核合并后自动进入插件市场。
 
-> 絮语主程序：[ya-chang/moli-min](https://github.com/ya-chang/moli-min)（v1.2.0 起更名为 Xuyu / 絮语）
+> 絮语主程序：[ya-chang/xuyu](https://github.com/ya-chang/xuyu)（v1.2.0 起更名为 Xuyu / 絮语）
 
 ## 这是什么
 
@@ -13,7 +13,7 @@ xuyu-plugins/
 ├── plugins/            # 插件源码，每个插件一个目录（PR 提交到这里）
 │   ├── sunrise-theme/      # 官方示例：主题包
 │   └── slow-warm-prompt/   # 官方示例：提示词包
-├── dist/               # 构建产物 <id>-<version>.moli-plugin（CI 自动生成，勿手改）
+├── dist/               # 构建产物 <id>-<version>.xuyu-plugin（CI 自动生成，勿手改）
 ├── registry.json       # 市场清单（CI 自动生成，勿手改）
 ├── docs/manifest-spec.md   # 插件格式规范
 └── scripts/build-registry.ps1  # 校验 + 打包 + 生成清单
@@ -24,7 +24,7 @@ xuyu-plugins/
 1. Fork 本仓库，在 `plugins/` 下新建目录（目录名 = 插件 id），放入 `plugin.json` 和入口文件。格式见 [docs/manifest-spec.md](docs/manifest-spec.md)。
 2. 本地跑一遍校验（可选但推荐）：`pwsh scripts/build-registry.ps1`
 3. 发 Pull Request。CI 会自动校验：id/版本号/入口文件/主题键白名单/提示词规则都会检查。
-4. 合并到 main 后，CI 自动打包 `.moli-plugin` 到 `dist/` 并更新 `registry.json`，你的插件即刻出现在絮语的插件市场里。
+4. 合并到 main 后，CI 自动打包 `.xuyu-plugin` 到 `dist/` 并更新 `registry.json`，你的插件即刻出现在絮语的插件市场里。
 
 ## 审核标准
 
@@ -44,4 +44,4 @@ pwsh scripts/build-registry.ps1
 pwsh scripts/build-registry.ps1 -ValidateOnly
 ```
 
-构建产物可以在絮语「插件中心 → 从链接安装」里直接填 `dist/*.moli-plugin` 的 raw 地址试装。
+构建产物可以在絮语「插件中心 → 从链接安装」里直接填 `dist/*.xuyu-plugin` 的 raw 地址试装。

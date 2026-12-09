@@ -1,6 +1,6 @@
 # 插件格式规范（manifest-spec）
 
-一个插件 = 一个目录，目录名必须与 `plugin.json` 的 `id` 一致。打包产物是 zip 格式的 `.moli-plugin` 文件，文件直接位于压缩包根目录（不要多套一层文件夹）。
+一个插件 = 一个目录，目录名必须与 `plugin.json` 的 `id` 一致。打包产物是 zip 格式的 `.xuyu-plugin` 文件，文件直接位于压缩包根目录（不要多套一层文件夹）。
 
 ## 目录内容
 
@@ -109,7 +109,7 @@
       "author": "絮语官方示例",
       "description": "暖橙晨光配色，柔和圆角气泡，更松弛的行距。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/sunrise-theme",
-      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/sunrise-theme-1.0.0.moli-plugin"
+      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/sunrise-theme-1.0.0.xuyu-plugin"
     }
   ]
 }

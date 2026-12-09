@@ -50,6 +50,7 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
     if ($m.type -notin @('theme', 'prompt')) { Fail "$id : type 只能是 theme 或 prompt" }
 
     $entryFile = $null
+    $t = $null
     if ($m.type -eq 'theme') { $entryFile = $m.entry.theme }
     else { $entryFile = $m.entry.prompt }
     if ([string]::IsNullOrWhiteSpace($entryFile)) { Fail "$id : entry 缺少 $($m.type) 字段" }
@@ -96,7 +97,21 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
         Move-Item -Force -LiteralPath $tmpZip -Destination (Join-Path $distDir $packName)
     }
 
-    $entries += [ordered]@{
+    # 主题包把颜色/尺寸快照写进 registry 的 preview 字段，客户端用它做「装前预览」
+    $preview = $null
+    if ($m.type -eq 'theme' -and $null -ne $t) {
+        $previewColors = [ordered]@{}
+        foreach ($k in ($t.colors.PSObject.Properties.Name)) {
+            if ($k -in $ColorKeys) { $previewColors[$k] = [string]$t.colors.$k }
+        }
+        $previewMetrics = [ordered]@{}
+        foreach ($k in ($t.metrics.PSObject.Properties.Name)) {
+            if ($k -in $MetricKeys) { $previewMetrics[$k] = [string]$t.metrics.$k }
+        }
+        $preview = [ordered]@{ colors = $previewColors; metrics = $previewMetrics }
+    }
+
+    $entry = [ordered]@{
         id          = $m.id
         name        = $m.name
         version     = $m.version
@@ -106,6 +121,8 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
         homepage    = [string]$m.homepage
         downloadUrl = "$RepoRawBase/dist/$id-$($m.version).xuyu-plugin"
     }
+    if ($null -ne $preview) { $entry.preview = $preview }
+    $entries += $entry
 }
 
 if ($errors.Count -gt 0) {

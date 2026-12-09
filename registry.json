@@ -1,6 +1,6 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-09T04:41:19Z",
+  "updated": "2026-12-09T04:46:01Z",
   "plugins": [
     {
       "id": "pep-talk-prompt",
@@ -30,7 +30,32 @@
       "author": "絮语官方示例",
       "description": "深夜星空配色：深蓝底、靛紫主色，适合夜里聊天。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/starry-night-theme",
-      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/starry-night-theme-1.0.0.xuyu-plugin"
+      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/starry-night-theme-1.0.0.xuyu-plugin",
+      "preview": {
+        "colors": {
+          "primary-color": "#8b9cf7",
+          "primary-hover": "#7486ef",
+          "bg-primary": "#141a2e",
+          "bg-secondary": "#1d2540",
+          "bg-hover": "#252e4d",
+          "bg-nav": "#0f1424",
+          "bg-nav-hover": "#1a2138",
+          "bg-nav-active": "#242d4a",
+          "text-primary": "#e6e9f7",
+          "text-secondary": "#8d95b8",
+          "text-link": "#a5b2ff",
+          "border-color": "#2c3554",
+          "bubble-self": "#3a4580",
+          "bubble-other": "#232c4c",
+          "unread-badge": "#f7748b",
+          "typing-color": "#8d95b8"
+        },
+        "metrics": {
+          "message-gap": "10px",
+          "bubble-radius": "14px",
+          "bubble-padding": "12px"
+        }
+      }
     },
     {
       "id": "sunrise-theme",
@@ -40,7 +65,32 @@
       "author": "絮语官方示例",
       "description": "暖橙晨光配色，柔和圆角气泡，更松弛的行距。",
       "homepage": "",
-      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/sunrise-theme-1.0.0.xuyu-plugin"
+      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/sunrise-theme-1.0.0.xuyu-plugin",
+      "preview": {
+        "colors": {
+          "primary-color": "#e8833a",
+          "primary-hover": "#d9742c",
+          "bg-primary": "#fdf8f2",
+          "bg-secondary": "#f7ecdf",
+          "bg-hover": "#f0e2cf",
+          "bg-nav": "#4b3b2e",
+          "bg-nav-hover": "#5c4a39",
+          "bg-nav-active": "#6d5844",
+          "text-primary": "#3d2e20",
+          "text-secondary": "#8a745e",
+          "text-link": "#c96a1f",
+          "border-color": "#e7d6c0",
+          "bubble-self": "#f3c98b",
+          "bubble-other": "#ffffff",
+          "unread-badge": "#e8833a",
+          "typing-color": "#c98d4b"
+        },
+        "metrics": {
+          "message-gap": "10px",
+          "bubble-radius": "14px",
+          "bubble-padding": "12px"
+        }
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@
 #   pwsh scripts/build-registry.ps1 -ValidateOnly  # 只校验
 param(
     [switch]$ValidateOnly,
-    [string]$RepoRawBase = 'https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main'
+    [string]$RepoRawBase = 'https://ya-chang.github.io/xuyu-plugins'
 )
 
 $ErrorActionPreference = 'Stop'

@@ -19,6 +19,13 @@ $ColorKeys = @(
     'text-link', 'border-color', 'bubble-self', 'bubble-other', 'unread-badge', 'typing-color'
 )
 $MetricKeys = @('message-gap', 'bubble-radius', 'bubble-padding')
+# 动效白名单：与 src-tauri/src/plugin/theme.rs 的 MOTION_PRESETS、前端 pluginTheme.ts 保持一致（改动需三处同步）
+$MotionPresets = @{
+    'bubble-enter'    = @('none', 'fade-rise', 'jelly', 'glass-float', 'pop')
+    'toggle'          = @('default', 'apple', 'jelly', 'glass', 'metal', 'cyber')
+    'background-flow' = @('none', 'aurora', 'sheen', 'scan', 'drift')
+    'speed'           = @('slow', 'normal', 'fast')
+}
 $ForbiddenSnippets = @('url(', 'javascript:', 'expression', 'position', 'z-index', 'transform')
 $AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|README\.md|[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
 
@@ -72,6 +79,12 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
             if ($k -notin $MetricKeys) { Fail "$id : metrics 不允许的键 $k" }
             if ($t.metrics.$k -notmatch '^\d+px$') { Fail "$id : metrics.$k 必须是数字+px" }
         }
+        if ($t.motion) {
+            foreach ($k in ($t.motion.PSObject.Properties.Name)) {
+                if (-not $MotionPresets.ContainsKey($k)) { Fail "$id : motion 不允许的键 $k" }
+                elseif ([string]$t.motion.$k -notin $MotionPresets[$k]) { Fail "$id : motion.$k 的值「$($t.motion.$k)」不在预设内" }
+            }
+        }
         $raw = Get-Content -LiteralPath $themePath -Raw
         foreach ($bad in $ForbiddenSnippets) {
             if ($raw.Contains($bad)) { Fail "$id : theme.json 含禁止片段 $bad" }
@@ -97,7 +110,7 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
         Move-Item -Force -LiteralPath $tmpZip -Destination (Join-Path $distDir $packName)
     }
 
-    # 主题包把颜色/尺寸快照写进 registry 的 preview 字段，客户端用它做「装前预览」
+    # 主题包把颜色/尺寸/动效快照写进 registry 的 preview 字段，客户端用它做「装前预览」
     $preview = $null
     if ($m.type -eq 'theme' -and $null -ne $t) {
         $previewColors = [ordered]@{}
@@ -109,6 +122,13 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
             if ($k -in $MetricKeys) { $previewMetrics[$k] = [string]$t.metrics.$k }
         }
         $preview = [ordered]@{ colors = $previewColors; metrics = $previewMetrics }
+        if ($t.motion) {
+            $previewMotion = [ordered]@{}
+            foreach ($k in ($t.motion.PSObject.Properties.Name)) {
+                if ($MotionPresets.ContainsKey($k)) { $previewMotion[$k] = [string]$t.motion.$k }
+            }
+            if ($previewMotion.Count -gt 0) { $preview.motion = $previewMotion }
+        }
     }
 
     $entry = [ordered]@{

@@ -1,0 +1,12 @@
+{
+  "id": "liquid-glass-theme",
+  "name": "液态玻璃主题",
+  "type": "theme",
+  "version": "1.0.0",
+  "author": "絮语官方示例",
+  "description": "蓝紫极光上的磨砂玻璃质感，轻盈透光，流光掠影。",
+  "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/liquid-glass-theme",
+  "minAppVersion": "1.4.1",
+  "entry": { "theme": "theme.json" },
+  "permissions": []
+}

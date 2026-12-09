@@ -1,0 +1,12 @@
+{
+  "id": "jelly-theme",
+  "name": "果冻主题",
+  "type": "theme",
+  "version": "1.0.0",
+  "author": "絮语官方示例",
+  "description": "粉桃与薄荷的Q弹糖果色，气泡撞壁会晃，治愈系。",
+  "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/jelly-theme",
+  "minAppVersion": "1.4.1",
+  "entry": { "theme": "theme.json" },
+  "permissions": []
+}

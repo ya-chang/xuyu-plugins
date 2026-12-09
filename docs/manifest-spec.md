@@ -67,15 +67,30 @@
     "bubble-radius": "14px",
     "bubble-padding": "12px"
   },
+  "motion": {
+    "bubble-enter": "jelly",
+    "toggle": "glass",
+    "background-flow": "sheen",
+    "speed": "normal"
+  },
   "background": { "chat": "chat-bg.png" },
-  "bubble": { "image": "bubble.png", "slice": 8, "width": 120 },
-  "font": { "family": "MyFont", "file": "myfont.ttf" }
+  "bubble": {
+    "self": { "image": "bubble-self.png", "slice": 8, "width": 24 },
+    "other": { "image": "bubble-other.png", "slice": 8, "width": 24 }
+  },
+  "font": { "family": "MyFont", "file": "myfont.woff2" }
 }
 ```
 
 - `colors` 键只允许这 16 个：`primary-color / primary-hover / bg-primary / bg-secondary / bg-hover / bg-nav / bg-nav-hover / bg-nav-active / text-primary / text-secondary / text-link / border-color / bubble-self / bubble-other / unread-badge / typing-color`。
 - `metrics` 键只允许 3 个：`message-gap / bubble-radius / bubble-padding`，值必须是 `数字+px`。
-- `background` / `bubble` / `font` 可选，引用的文件必须在包内。
+- `motion` 可选（需 絮语 Xuyu 1.4.1+，老版本装不了时请检查 `minAppVersion`）：**只能点名预设，不能写 CSS**。四个键各自只允许一组固定值：
+  - `bubble-enter`（气泡浮现）：`none / fade-rise / jelly / glass-float / pop`
+  - `toggle`（开关微交互）：`default / apple / jelly / glass / metal / cyber`
+  - `background-flow`（背景流光）：`none / aurora / sheen / scan / drift`
+  - `speed`（节奏）：`slow / normal / fast`
+  不写 `motion` 或写 `none` = 不动效，完全向后兼容。
+- `background` / `bubble` / `font` 可选，引用的文件必须在包内。气泡图是九宫格 PNG（`slice` 为图上的边框像素宽，`width` 为渲染边框宽，40~600）；字体只支持 `woff2`。
 - 任何值包含 `url(`、`javascript:`、`expression`、`position`、`z-index`、`transform` 会被直接拒绝。
 
 ## prompt.json（提示词包入口）

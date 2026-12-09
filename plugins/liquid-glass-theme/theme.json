@@ -1,0 +1,39 @@
+{
+  "name": "液态玻璃",
+  "description": "蓝紫极光上的磨砂玻璃质感，轻盈透光",
+  "colors": {
+    "primary-color": "#5B6CE8",
+    "primary-hover": "#4A5AD4",
+    "bg-primary": "#EAF0FB",
+    "bg-secondary": "#DDE7F7",
+    "bg-hover": "#D3E0F4",
+    "bg-nav": "#2C3550",
+    "bg-nav-hover": "#3A466A",
+    "bg-nav-active": "#4A598A",
+    "text-primary": "#1E2A44",
+    "text-secondary": "#6B7A99",
+    "text-link": "#4A6FE3",
+    "border-color": "#C7D4EC",
+    "bubble-self": "#D8E2FA",
+    "bubble-other": "#FFFFFF",
+    "unread-badge": "#5B6CE8",
+    "typing-color": "#7E8FB8"
+  },
+  "metrics": {
+    "message-gap": "12px",
+    "bubble-radius": "20px",
+    "bubble-padding": "14px"
+  },
+  "motion": {
+    "bubble-enter": "glass-float",
+    "toggle": "glass",
+    "background-flow": "sheen",
+    "speed": "slow"
+  },
+  "background": { "chat": "chat-bg.jpg" },
+  "bubble": {
+    "self": { "image": "bubble-self.png", "slice": 16, "width": 24 },
+    "other": { "image": "bubble-other.png", "slice": 16, "width": 24 }
+  },
+  "font": { "family": "Sora", "file": "font.woff2" }
+}

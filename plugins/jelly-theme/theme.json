@@ -1,0 +1,39 @@
+{
+  "name": "果冻",
+  "description": "粉桃与薄荷的Q弹糖果色，圆润治愈",
+  "colors": {
+    "primary-color": "#FF85A2",
+    "primary-hover": "#F76C8D",
+    "bg-primary": "#FFF6F2",
+    "bg-secondary": "#FFEAE4",
+    "bg-hover": "#FFDDD6",
+    "bg-nav": "#E86A8C",
+    "bg-nav-hover": "#F07E9D",
+    "bg-nav-active": "#D45A7B",
+    "text-primary": "#4A2B33",
+    "text-secondary": "#A97C86",
+    "text-link": "#E8638A",
+    "border-color": "#FFD3D9",
+    "bubble-self": "#FFD3DE",
+    "bubble-other": "#FFFFFF",
+    "unread-badge": "#FF5C7C",
+    "typing-color": "#E392A4"
+  },
+  "metrics": {
+    "message-gap": "12px",
+    "bubble-radius": "22px",
+    "bubble-padding": "14px"
+  },
+  "motion": {
+    "bubble-enter": "jelly",
+    "toggle": "jelly",
+    "background-flow": "drift",
+    "speed": "normal"
+  },
+  "background": { "chat": "chat-bg.jpg" },
+  "bubble": {
+    "self": { "image": "bubble-self.png", "slice": 16, "width": 24 },
+    "other": { "image": "bubble-other.png", "slice": 16, "width": 24 }
+  },
+  "font": { "family": "Baloo 2", "file": "font.woff2" }
+}

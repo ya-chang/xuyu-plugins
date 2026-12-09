@@ -17,6 +17,13 @@ $ColorKeys = @(
     'text-link', 'border-color', 'bubble-self', 'bubble-other', 'unread-badge', 'typing-color'
 )
 $MetricKeys = @('message-gap', 'bubble-radius', 'bubble-padding')
+# 动效白名单：与 src-tauri/src/plugin/theme.rs 的 MOTION_PRESETS、前端 pluginTheme.ts 保持一致（改动需三处同步）
+$MotionPresets = @{
+    'bubble-enter'    = @('none', 'fade-rise', 'jelly', 'glass-float', 'pop')
+    'toggle'          = @('default', 'apple', 'jelly', 'glass', 'metal', 'cyber')
+    'background-flow' = @('none', 'aurora', 'sheen', 'scan', 'drift')
+    'speed'           = @('slow', 'normal', 'fast')
+}
 $ForbiddenSnippets = @('url(', 'javascript:', 'expression', 'position', 'z-index', 'transform')
 $AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|README\.md|[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
 
@@ -68,8 +75,14 @@ function Test-PluginDir([string]$dir, [string]$expectId) {
             if ($k -notin $MetricKeys) { Fail "metrics 不允许的键 $k" }
             if ($t.metrics.$k -notmatch '^\d+px$') { Fail "metrics.$k 必须是数字+px（当前 $($t.metrics.$k)）" }
         }
+        if ($t.motion) {
+            foreach ($k in ($t.motion.PSObject.Properties.Name)) {
+                if (-not $MotionPresets.ContainsKey($k)) { Fail "motion 不允许的键 $k（只允许 bubble-enter / toggle / background-flow / speed）" }
+                elseif ([string]$t.motion.$k -notin $MotionPresets[$k]) { Fail "motion.$k 的值「$($t.motion.$k)」不在预设内：$($MotionPresets[$k] -join ' / ')" }
+            }
+        }
         # 引用的资源文件必须在包内
-        foreach ($res in @($t.background.chat, $t.bubble.image, $t.font.file)) {
+        foreach ($res in @($t.background.chat, $t.bubble.self.image, $t.bubble.other.image, $t.bubble.image, $t.font.file)) {
             if ($res -and -not (Test-Path -LiteralPath (Join-Path $dir $res))) { Fail "引用的文件不在包内：$res" }
         }
     } else {

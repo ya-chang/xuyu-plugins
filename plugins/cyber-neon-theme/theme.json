@@ -1,0 +1,39 @@
+{
+  "name": "赛博霓虹",
+  "description": "深空底色上的霓虹青与品红，能量感十足",
+  "colors": {
+    "primary-color": "#00E5FF",
+    "primary-hover": "#33EEFF",
+    "bg-primary": "#0D1220",
+    "bg-secondary": "#141C2E",
+    "bg-hover": "#1B2540",
+    "bg-nav": "#080C16",
+    "bg-nav-hover": "#121A2C",
+    "bg-nav-active": "#1A2440",
+    "text-primary": "#D9E6FF",
+    "text-secondary": "#7C8DB5",
+    "text-link": "#35F0FF",
+    "border-color": "#243352",
+    "bubble-self": "#B9F3FF",
+    "bubble-other": "#1A2440",
+    "unread-badge": "#FF2E88",
+    "typing-color": "#55E6FF"
+  },
+  "metrics": {
+    "message-gap": "12px",
+    "bubble-radius": "12px",
+    "bubble-padding": "12px"
+  },
+  "motion": {
+    "bubble-enter": "pop",
+    "toggle": "cyber",
+    "background-flow": "scan",
+    "speed": "fast"
+  },
+  "background": { "chat": "chat-bg.jpg" },
+  "bubble": {
+    "self": { "image": "bubble-self.png", "slice": 16, "width": 24 },
+    "other": { "image": "bubble-other.png", "slice": 16, "width": 24 }
+  },
+  "font": { "family": "Rajdhani", "file": "font.woff2" }
+}

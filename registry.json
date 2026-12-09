@@ -1,7 +1,171 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-09T05:32:52Z",
+  "updated": "2026-12-09T08:48:11Z",
   "plugins": [
+    {
+      "id": "cyber-neon-theme",
+      "name": "赛博霓虹主题",
+      "version": "1.0.0",
+      "type": "theme",
+      "author": "絮语官方示例",
+      "description": "深空底色上的霓虹青与品红，带扫描线与能量脉冲。",
+      "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/cyber-neon-theme",
+      "downloadUrl": "https://ya-chang.github.io/xuyu-plugins/dist/cyber-neon-theme-1.0.0.xuyu-plugin",
+      "preview": {
+        "colors": {
+          "primary-color": "#00E5FF",
+          "primary-hover": "#33EEFF",
+          "bg-primary": "#0D1220",
+          "bg-secondary": "#141C2E",
+          "bg-hover": "#1B2540",
+          "bg-nav": "#080C16",
+          "bg-nav-hover": "#121A2C",
+          "bg-nav-active": "#1A2440",
+          "text-primary": "#D9E6FF",
+          "text-secondary": "#7C8DB5",
+          "text-link": "#35F0FF",
+          "border-color": "#243352",
+          "bubble-self": "#B9F3FF",
+          "bubble-other": "#1A2440",
+          "unread-badge": "#FF2E88",
+          "typing-color": "#55E6FF"
+        },
+        "metrics": {
+          "message-gap": "12px",
+          "bubble-radius": "12px",
+          "bubble-padding": "12px"
+        },
+        "motion": {
+          "bubble-enter": "pop",
+          "toggle": "cyber",
+          "background-flow": "scan",
+          "speed": "fast"
+        }
+      }
+    },
+    {
+      "id": "jelly-theme",
+      "name": "果冻主题",
+      "version": "1.0.0",
+      "type": "theme",
+      "author": "絮语官方示例",
+      "description": "粉桃与薄荷的Q弹糖果色，气泡撞壁会晃，治愈系。",
+      "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/jelly-theme",
+      "downloadUrl": "https://ya-chang.github.io/xuyu-plugins/dist/jelly-theme-1.0.0.xuyu-plugin",
+      "preview": {
+        "colors": {
+          "primary-color": "#FF85A2",
+          "primary-hover": "#F76C8D",
+          "bg-primary": "#FFF6F2",
+          "bg-secondary": "#FFEAE4",
+          "bg-hover": "#FFDDD6",
+          "bg-nav": "#E86A8C",
+          "bg-nav-hover": "#F07E9D",
+          "bg-nav-active": "#D45A7B",
+          "text-primary": "#4A2B33",
+          "text-secondary": "#A97C86",
+          "text-link": "#E8638A",
+          "border-color": "#FFD3D9",
+          "bubble-self": "#FFD3DE",
+          "bubble-other": "#FFFFFF",
+          "unread-badge": "#FF5C7C",
+          "typing-color": "#E392A4"
+        },
+        "metrics": {
+          "message-gap": "12px",
+          "bubble-radius": "22px",
+          "bubble-padding": "14px"
+        },
+        "motion": {
+          "bubble-enter": "jelly",
+          "toggle": "jelly",
+          "background-flow": "drift",
+          "speed": "normal"
+        }
+      }
+    },
+    {
+      "id": "liquid-glass-theme",
+      "name": "液态玻璃主题",
+      "version": "1.0.0",
+      "type": "theme",
+      "author": "絮语官方示例",
+      "description": "蓝紫极光上的磨砂玻璃质感，轻盈透光，流光掠影。",
+      "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/liquid-glass-theme",
+      "downloadUrl": "https://ya-chang.github.io/xuyu-plugins/dist/liquid-glass-theme-1.0.0.xuyu-plugin",
+      "preview": {
+        "colors": {
+          "primary-color": "#5B6CE8",
+          "primary-hover": "#4A5AD4",
+          "bg-primary": "#EAF0FB",
+          "bg-secondary": "#DDE7F7",
+          "bg-hover": "#D3E0F4",
+          "bg-nav": "#2C3550",
+          "bg-nav-hover": "#3A466A",
+          "bg-nav-active": "#4A598A",
+          "text-primary": "#1E2A44",
+          "text-secondary": "#6B7A99",
+          "text-link": "#4A6FE3",
+          "border-color": "#C7D4EC",
+          "bubble-self": "#D8E2FA",
+          "bubble-other": "#FFFFFF",
+          "unread-badge": "#5B6CE8",
+          "typing-color": "#7E8FB8"
+        },
+        "metrics": {
+          "message-gap": "12px",
+          "bubble-radius": "20px",
+          "bubble-padding": "14px"
+        },
+        "motion": {
+          "bubble-enter": "glass-float",
+          "toggle": "glass",
+          "background-flow": "sheen",
+          "speed": "slow"
+        }
+      }
+    },
+    {
+      "id": "paper-minimal-theme",
+      "name": "极简纸感主题",
+      "version": "1.0.0",
+      "type": "theme",
+      "author": "絮语官方示例",
+      "description": "暖米色纸张与墨色文字，安静克制的阅读感。",
+      "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/paper-minimal-theme",
+      "downloadUrl": "https://ya-chang.github.io/xuyu-plugins/dist/paper-minimal-theme-1.0.0.xuyu-plugin",
+      "preview": {
+        "colors": {
+          "primary-color": "#8C6A4A",
+          "primary-hover": "#75563B",
+          "bg-primary": "#FBF7F0",
+          "bg-secondary": "#F3EDE2",
+          "bg-hover": "#EDE5D6",
+          "bg-nav": "#2B2622",
+          "bg-nav-hover": "#3A342E",
+          "bg-nav-active": "#4A423A",
+          "text-primary": "#2B2622",
+          "text-secondary": "#8A7F72",
+          "text-link": "#9C6B3E",
+          "border-color": "#E3D9C8",
+          "bubble-self": "#EFE6D4",
+          "bubble-other": "#FDFBF6",
+          "unread-badge": "#C2543B",
+          "typing-color": "#A79B8B"
+        },
+        "metrics": {
+          "message-gap": "10px",
+          "bubble-radius": "8px",
+          "bubble-padding": "12px"
+        },
+        "motion": {
+          "bubble-enter": "fade-rise",
+          "toggle": "apple",
+          "background-flow": "none",
+          "speed": "normal"
+        }
+      }
+    },
     {
       "id": "pep-talk-prompt",
       "name": "元气打气",

@@ -1,0 +1,12 @@
+{
+  "id": "paper-minimal-theme",
+  "name": "极简纸感主题",
+  "type": "theme",
+  "version": "1.0.0",
+  "author": "絮语官方示例",
+  "description": "暖米色纸张与墨色文字，安静克制的阅读感。",
+  "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/paper-minimal-theme",
+  "minAppVersion": "1.4.1",
+  "entry": { "theme": "theme.json" },
+  "permissions": []
+}

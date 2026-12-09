@@ -1,0 +1,39 @@
+{
+  "name": "极简纸感",
+  "description": "暖米色纸张与墨色文字，安静克制",
+  "colors": {
+    "primary-color": "#8C6A4A",
+    "primary-hover": "#75563B",
+    "bg-primary": "#FBF7F0",
+    "bg-secondary": "#F3EDE2",
+    "bg-hover": "#EDE5D6",
+    "bg-nav": "#2B2622",
+    "bg-nav-hover": "#3A342E",
+    "bg-nav-active": "#4A423A",
+    "text-primary": "#2B2622",
+    "text-secondary": "#8A7F72",
+    "text-link": "#9C6B3E",
+    "border-color": "#E3D9C8",
+    "bubble-self": "#EFE6D4",
+    "bubble-other": "#FDFBF6",
+    "unread-badge": "#C2543B",
+    "typing-color": "#A79B8B"
+  },
+  "metrics": {
+    "message-gap": "10px",
+    "bubble-radius": "8px",
+    "bubble-padding": "12px"
+  },
+  "motion": {
+    "bubble-enter": "fade-rise",
+    "toggle": "apple",
+    "background-flow": "none",
+    "speed": "normal"
+  },
+  "background": { "chat": "chat-bg.jpg" },
+  "bubble": {
+    "self": { "image": "bubble-self.png", "slice": 16, "width": 24 },
+    "other": { "image": "bubble-other.png", "slice": 16, "width": 24 }
+  },
+  "font": { "family": "Lora", "file": "font.woff2" }
+}

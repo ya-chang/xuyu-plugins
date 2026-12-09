@@ -125,9 +125,19 @@
       "author": "絮语官方示例",
       "description": "暖橙晨光配色，柔和圆角气泡，更松弛的行距。",
       "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/sunrise-theme",
-      "downloadUrl": "https://xuyu.lxi.be/dist/sunrise-theme-1.0.0.xuyu-plugin"
+      "downloadUrl": "https://xuyu.lxi.be/dist/sunrise-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/sunrise-theme.jpg",
+      "preview": {
+        "colors": { "primary-color": "#F5A623", "bg-primary": "#FFF8EE" },
+        "metrics": { "bubble-radius": "18px" },
+        "motion": { "bubble-enter": "fade-rise" }
+      }
     }
   ]
 }
 ```
+
+- `image`：可选，插件预览图 URL。`build-registry.ps1` 检测到仓库 `previews/<id>.jpg|png|webp` 时自动写入，
+  客户端插件卡片 / 详情弹窗与 `market.html` 都用它做封面；图片加载失败会按 LXI → raw → GitHub Pages 换镜像。
+- `preview`：主题包的装前预览快照（色板 / 尺寸 / 动效），由 CI 从 `theme.json` 提取。
 

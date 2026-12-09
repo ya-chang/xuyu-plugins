@@ -43,7 +43,8 @@ pwsh scripts/build-registry.ps1                  # 校验 + 产出 dist/*.xuyu-p
 1. Fork 本仓库，把插件放到 `plugins/<id>/`（目录名 = `id`）。
 2. `pwsh scripts/validate-plugin.ps1 -Path plugins/<id>` 自查通过。
 3. 提 PR。CI 会自动校验；合并到 main 后自动打包 `.xuyu-plugin` 到 `dist/` 并重建 `registry.json`。
-4. 用户端：絮语「插件中心 → 市场」自动看到你的插件；发新版本只要改 `version` 提 PR（同 id 升级必须递增）。
+4. 维护者执行 `pwsh scripts/build-registry.ps1 -PublishLxi` 把 `registry.json` / `market.html` / `dist/*` 发布到 LXI 站点（市场主源），GitHub Pages 由 CI 自动同步为冗余兜底；两处内容一致。
+5. 用户端：絮语「插件中心 → 市场」自动看到你的插件（默认从 LXI 拉取，失败自动静默降级 raw / GitHub Pages）；发新版本只要改 `version` 提 PR（同 id 升级必须递增）。
 
 ## 5. 常见校验错误
 

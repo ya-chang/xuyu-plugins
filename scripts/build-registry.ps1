@@ -1,10 +1,15 @@
 # 校验 plugins/ 全部插件，构建 dist/*.xuyu-plugin，并重新生成 registry.json。
+# 可选 -PublishLxi 把 registry.json / market.html / dist/* 一并发布到 LXI 站点
+# （https://xuyu.lxi.be，市场主源；GitHub Pages 保留为冗余兜底）。
 # 用法：
 #   pwsh scripts/build-registry.ps1                # 校验 + 构建 + 生成清单
 #   pwsh scripts/build-registry.ps1 -ValidateOnly  # 只校验
+#   pwsh scripts/build-registry.ps1 -PublishLxi    # 构建后发布到 LXI
 param(
     [switch]$ValidateOnly,
-    [string]$RepoRawBase = 'https://ya-chang.github.io/xuyu-plugins'
+    [switch]$PublishLxi,
+    # downloadUrl 前缀：LXI 站点为主源（客户端失败时自动镜像换源 raw / GitHub Pages）
+    [string]$RepoRawBase = 'https://xuyu.lxi.be'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -161,3 +166,7 @@ if (-not $ValidateOnly) {
 }
 
 Write-Output ("校验通过：{0} 个插件{1}" -f $entries.Count, $(if ($ValidateOnly) { '（仅校验）' } else { '，dist/ 与 registry.json 已更新' }))
+
+if ($PublishLxi -and -not $ValidateOnly) {
+    & (Join-Path $PSScriptRoot 'publish-lxi.ps1')
+}

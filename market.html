@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>絮语 Xuyu · 官方插件市场</title>
+<meta name="description" content="絮语 Xuyu 官方插件市场：主题美化包与提示词能力包，registry.json 清单静态浏览。" />
+<style>
+  :root {
+    --primary: #5B6CE8;
+    --primary-hover: #4A5AD4;
+    --bg: #F7F8FC;
+    --card: #FFFFFF;
+    --text: #23263A;
+    --text-2: #6B7089;
+    --border: #E3E6F2;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 26px; letter-spacing: .5px; }
+  header h1 .brand { color: var(--primary); }
+  header .sub { color: var(--text-2); margin-top: 6px; font-size: 14px; }
+  header .sub a { color: var(--primary); text-decoration: none; }
+  header .sub a:hover { text-decoration: underline; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin: 22px 0 18px;
+  }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    border: 1px solid var(--border); background: var(--card); color: var(--text-2);
+    padding: 7px 18px; border-radius: 999px; font-size: 14px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tab:hover { border-color: var(--primary); color: var(--primary); }
+  .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .search {
+    flex: 1; min-width: 220px;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 8px 18px; font-size: 14px; outline: none; background: var(--card);
+  }
+  .search:focus { border-color: var(--primary); }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card-top { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    font-size: 12px; padding: 2px 10px; border-radius: 999px; flex-shrink: 0;
+  }
+  .badge.theme { background: #EFEBFF; color: #6A4FD8; }
+  .badge.prompt { background: #E2F6EA; color: #2E8B57; }
+  .card h2 { font-size: 17px; line-height: 1.35; }
+  .card .meta { color: var(--text-2); font-size: 12.5px; }
+  .card .desc { font-size: 13.5px; color: var(--text-2); flex: 1; }
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+  .swatch {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 1px solid rgba(0,0,0,.08);
+  }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 2px; }
+  .btn {
+    background: var(--primary); color: #fff; text-decoration: none;
+    padding: 8px 18px; border-radius: 999px; font-size: 13.5px;
+    transition: background .15s ease;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .link { color: var(--primary); font-size: 13px; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+
+  .state {
+    grid-column: 1 / -1; text-align: center; color: var(--text-2);
+    padding: 48px 0; font-size: 14px;
+  }
+  footer {
+    margin-top: 40px; color: var(--text-2); font-size: 12.5px;
+    border-top: 1px solid var(--border); padding-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="brand">絮语 Xuyu</span> · 官方插件市场</h1>
+    <div class="sub">
+      主题美化包与提示词能力包，只读 <code>registry.json</code> 清单，不执行任何代码。
+      清单与插件包由 <a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">ya-chang/xuyu-plugins</a>
+      构建同步，本页与 GitHub Pages 版内容一致。
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-type="all">全部</button>
+      <button class="tab" data-type="theme">美化</button>
+      <button class="tab" data-type="prompt">能力</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="搜索名称 / 描述 / 作者" />
+  </div>
+
+  <div class="grid" id="grid"><div class="state">正在加载插件清单…</div></div>
+
+  <footer>
+    <span>清单更新时间：<span id="updated">—</span></span>
+    <span>
+      絮语主程序：<a href="https://github.com/ya-chang/xuyu" target="_blank" rel="noopener">ya-chang/xuyu</a>
+      · 提交插件：<a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">插件仓库</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var TYPE_LABEL = { theme: '美化', prompt: '能力' };
+  var state = { type: 'all', search: '', plugins: [] };
+  var grid = document.getElementById('grid');
+
+  function esc(text) {
+    return String(text == null ? '' : text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function matches(entry) {
+    if (state.type !== 'all' && entry.type !== state.type) return false;
+    if (!state.search) return true;
+    var key = (entry.name + ' ' + (entry.description || '') + ' ' + (entry.author || '')).toLowerCase();
+    return key.indexOf(state.search.toLowerCase()) !== -1;
+  }
+
+  function render() {
+    var list = state.plugins.filter(matches);
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="state">' +
+        (state.plugins.length === 0 ? '清单为空或加载失败，请稍后重试。' : '没有匹配的插件。') + '</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function (entry) {
+      var preview = entry.preview && entry.preview.colors ? entry.preview.colors : null;
+      var swatches = '';
+      if (preview) {
+        var keys = ['primary-color', 'bg-primary', 'bubble-self', 'bubble-other', 'text-primary'];
+        swatches = '<div class="swatches">' + keys.filter(function (k) {
+          return typeof preview[k] === 'string';
+        }).slice(0, 5).map(function (k) {
+          return '<span class="swatch" style="background:' + esc(preview[k]) + '" title="' + esc(k) + '"></span>';
+        }).join('') + '</div>';
+      }
+      return '<div class="card">' +
+        '<div class="card-top"><span class="badge ' + esc(entry.type) + '">' +
+          esc(TYPE_LABEL[entry.type] || entry.type) + '</span>' +
+        '<h2>' + esc(entry.name) + '</h2></div>' +
+        '<div class="meta">v' + esc(entry.version) +
+          (entry.author ? ' · ' + esc(entry.author) : '') + '</div>' +
+        '<div class="desc">' + esc(entry.description || '暂无描述') + '</div>' +
+        swatches +
+        '<div class="actions">' +
+          '<a class="btn" href="' + esc(entry.downloadUrl) + '" download>下载 .xuyu-plugin</a>' +
+          (entry.homepage ? '<a class="link" href="' + esc(entry.homepage) + '" target="_blank" rel="noopener">主页</a>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (event) {
+    var button = event.target.closest('.tab');
+    if (!button) return;
+    state.type = button.getAttribute('data-type');
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (tab) {
+      tab.classList.toggle('active', tab === button);
+    });
+    render();
+  });
+
+  document.getElementById('search').addEventListener('input', function (event) {
+    state.search = event.target.value.trim();
+    render();
+  });
+
+  fetch('./registry.json', { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      state.plugins = Array.isArray(data.plugins) ? data.plugins : [];
+      document.getElementById('updated').textContent = data.updated || '—';
+      render();
+    })
+    .catch(function () {
+      grid.innerHTML = '<div class="state">插件清单加载失败，请稍后重试或前往 ' +
+        '<a href="https://github.com/ya-chang/xuyu-plugins" target="_blank" rel="noopener">GitHub 仓库</a> 查看。</div>';
+    });
+})();
+</script>
+</body>
+</html>

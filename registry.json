@@ -1,0 +1,26 @@
+{
+  "name": "Xuyu 官方插件市场",
+  "updated": "2026-12-09T02:28:11Z",
+  "plugins": [
+    {
+      "id": "slow-warm-prompt",
+      "name": "慢热陪伴",
+      "version": "1.0.0",
+      "type": "prompt",
+      "author": "絮语官方示例",
+      "description": "节奏更慢、更会倾听的陪伴型提示词规则。",
+      "homepage": "",
+      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/slow-warm-prompt-1.0.0.moli-plugin"
+    },
+    {
+      "id": "sunrise-theme",
+      "name": "晨光主题",
+      "version": "1.0.0",
+      "type": "theme",
+      "author": "絮语官方示例",
+      "description": "暖橙晨光配色，柔和圆角气泡，更松弛的行距。",
+      "homepage": "",
+      "downloadUrl": "https://raw.githubusercontent.com/ya-chang/xuyu-plugins/main/dist/sunrise-theme-1.0.0.moli-plugin"
+    }
+  ]
+}

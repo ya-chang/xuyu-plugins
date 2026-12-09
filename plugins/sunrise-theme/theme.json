@@ -1,0 +1,27 @@
+{
+  "name": "晨光",
+  "description": "暖橙色晨光主题",
+  "colors": {
+    "primary-color": "#e8833a",
+    "primary-hover": "#d9742c",
+    "bg-primary": "#fdf8f2",
+    "bg-secondary": "#f7ecdf",
+    "bg-hover": "#f0e2cf",
+    "bg-nav": "#4b3b2e",
+    "bg-nav-hover": "#5c4a39",
+    "bg-nav-active": "#6d5844",
+    "text-primary": "#3d2e20",
+    "text-secondary": "#8a745e",
+    "text-link": "#c96a1f",
+    "border-color": "#e7d6c0",
+    "bubble-self": "#f3c98b",
+    "bubble-other": "#ffffff",
+    "unread-badge": "#e8833a",
+    "typing-color": "#c98d4b"
+  },
+  "metrics": {
+    "message-gap": "10px",
+    "bubble-radius": "14px",
+    "bubble-padding": "12px"
+  }
+}

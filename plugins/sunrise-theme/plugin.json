@@ -1,0 +1,11 @@
+{
+  "id": "sunrise-theme",
+  "name": "晨光主题",
+  "type": "theme",
+  "version": "1.0.0",
+  "author": "絮语官方示例",
+  "description": "暖橙晨光配色，柔和圆角气泡，更松弛的行距。",
+  "minAppVersion": "1.1.0",
+  "entry": { "theme": "theme.json" },
+  "permissions": []
+}

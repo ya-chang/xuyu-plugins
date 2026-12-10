@@ -1,0 +1,11 @@
+{
+  "id": "cloud-sprite-daily",
+  "name": "云朵精灵·日常篇",
+  "type": "sticker-pack",
+  "version": "1.0.0",
+  "author": "xuyu",
+  "description": "白色小云朵精灵贴纸：开心/点赞/抱抱/晚安，标签随包分发、导入即用、可改。",
+  "minAppVersion": "1.5.0",
+  "entry": { "stickerPack": "sticker.json" },
+  "permissions": []
+}

@@ -26,7 +26,7 @@ $MotionPresets = @{
 }
 $ForbiddenSnippets = @('url(', 'javascript:', 'expression', 'position', 'z-index', 'transform')
 # 资源文件可放根目录或 assets/ 一层子目录（与 src-tauri/src/plugin/mod.rs 的 check_archive_entry 一致）
-$AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|README\.md|(assets/)?[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
+$AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|sticker\.json|README\.md|(assets/)?[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
 
 $errors = @()
 function Fail([string]$msg) { $script:errors += $msg }
@@ -49,10 +49,11 @@ function Test-PluginDir([string]$dir, [string]$expectId) {
     elseif ($m.id -notmatch '^[A-Za-z0-9._-]+$' -or $m.id.Contains('..')) { Fail "id 不合法：$($m.id)" }
     if ([string]::IsNullOrWhiteSpace($m.name)) { Fail "缺少 name" }
     if ($m.version -notmatch '^\d+\.\d+') { Fail "version 不合法（至少两段数字，如 1.0 / 1.2.3）" }
-    if ($m.type -notin @('theme', 'prompt')) { Fail "type 只能是 theme 或 prompt" }
+    if ($m.type -notin @('theme', 'prompt', 'sticker-pack')) { Fail "type 只能是 theme / prompt / sticker-pack" }
 
     $entryFile = $null
     if ($m.type -eq 'theme') { $entryFile = $m.entry.theme }
+    elseif ($m.type -eq 'sticker-pack') { $entryFile = $m.entry.stickerPack }
     elseif ($m.type -eq 'prompt') { $entryFile = $m.entry.prompt }
     if ([string]::IsNullOrWhiteSpace($entryFile)) { Fail "entry 缺少 $($m.type) 字段" }
 
@@ -85,6 +86,26 @@ function Test-PluginDir([string]$dir, [string]$expectId) {
         # 引用的资源文件必须在包内
         foreach ($res in @($t.background.chat, $t.bubble.self.image, $t.bubble.other.image, $t.bubble.image, $t.font.file)) {
             if ($res -and -not (Test-Path -LiteralPath (Join-Path $dir $res))) { Fail "引用的文件不在包内：$res" }
+        }
+    } elseif ($m.type -eq 'sticker-pack') {
+        # 表情包：标签随 sticker.json 分发（与 Rust sticker_pack.rs 一致）
+        $stickerPath = Join-Path $dir $entryFile
+        if (-not (Test-Path -LiteralPath $stickerPath)) { Fail "找不到入口文件 $entryFile"; return }
+        $sp = Get-Content -LiteralPath $stickerPath -Raw | ConvertFrom-Json
+        if ([string]::IsNullOrWhiteSpace($sp.name)) { Fail "sticker.json 缺少 name" }
+        if ($null -eq $sp.stickers -or $sp.stickers.Count -eq 0) { Fail "sticker.json 里至少要有一张贴纸"; return }
+        if ($sp.stickers.Count -gt 60) { Fail "贴纸数量超过上限（60）" }
+        $seenFiles = @()
+        foreach ($s in $sp.stickers) {
+            $sf = [string]$s.file
+            if ([string]::IsNullOrWhiteSpace($sf)) { Fail "贴纸缺少 file"; continue }
+            if ($sf -notmatch '^(assets/)?[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif)$') { Fail "贴纸路径不合法 $sf" }
+            if ($seenFiles -contains $sf) { Fail "sticker.json 里图片重复 $sf" }
+            $seenFiles += $sf
+            if (-not (Test-Path -LiteralPath (Join-Path $dir ($sf -replace '/', [IO.Path]::DirectorySeparatorChar)))) {
+                Fail "贴纸图片不存在 $sf"
+            }
+            if ([string]::IsNullOrWhiteSpace($s.name)) { Fail "贴纸 $sf 缺少 name" }
         }
     } else {
         $promptPath = Join-Path $dir $entryFile

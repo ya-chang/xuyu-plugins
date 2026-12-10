@@ -1,0 +1,38 @@
+{
+  "name": "云朵精灵·日常篇",
+  "description": "日常聊天常用表情，离线预标注标签、运行时纯文本检索。",
+  "stickers": [
+    {
+      "file": "happy.png",
+      "name": "开心",
+      "emotion": ["开心", "高兴", "兴奋"],
+      "scene": ["庆祝", "日常"],
+      "keywords": ["耶", "太好了", "好耶"],
+      "group": "日常"
+    },
+    {
+      "file": "like.png",
+      "name": "点赞",
+      "emotion": ["开心", "自信", "得意"],
+      "scene": ["赞美", "鼓励"],
+      "keywords": ["赞", "棒", "厉害"],
+      "group": "日常"
+    },
+    {
+      "file": "hug.png",
+      "name": "抱抱",
+      "emotion": ["感动", "温暖", "喜欢"],
+      "scene": ["安慰", "想念"],
+      "keywords": ["抱抱", "贴贴", "爱你"],
+      "group": "日常"
+    },
+    {
+      "file": "sleep.png",
+      "name": "晚安",
+      "emotion": ["困", "想睡", "晚安"],
+      "scene": ["睡前", "休息"],
+      "keywords": ["睡觉", "zzz"],
+      "group": "日常"
+    }
+  ]
+}

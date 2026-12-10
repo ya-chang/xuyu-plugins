@@ -1,7 +1,17 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-09T14:10:48Z",
+  "updated": "2026-12-10T06:18:00Z",
   "plugins": [
+    {
+      "id": "cloud-sprite-daily",
+      "name": "云朵精灵·日常篇",
+      "version": "1.0.0",
+      "type": "sticker-pack",
+      "author": "xuyu",
+      "description": "白色小云朵精灵贴纸：开心/点赞/抱抱/晚安，标签随包分发、导入即用、可改。",
+      "homepage": "",
+      "downloadUrl": "https://xuyu.lxi.be/dist/cloud-sprite-daily-1.0.0.xuyu-plugin"
+    },
     {
       "id": "cyber-neon-theme",
       "name": "赛博霓虹主题",

@@ -9,8 +9,9 @@
 | `plugin.json` | ✅ | 插件清单 |
 | `theme.json` | 主题包必需 | 主题入口文件（文件名可自定，通过 `entry.theme` 声明） |
 | `prompt.json` | 提示词包必需 | 提示词入口文件（通过 `entry.prompt` 声明） |
+| `sticker.json` | 表情包必需 | 表情包入口文件（通过 `entry.stickerPack` 声明），标签随包分发 |
 | `README.md` | 可选 | 插件说明 |
-| 图片/字体 | 可选 | `png/jpg/jpeg/webp/gif/ttf/otf/woff/woff2`，仅主题包引用 |
+| 图片/字体 | 可选 | `png/jpg/jpeg/webp/gif/ttf/otf/woff/woff2`，主题包/表情包引用 |
 
 除以上文件外不允许出现其他文件。
 
@@ -32,9 +33,9 @@
 ```
 
 - `id`：只允许字母、数字、`. _ -`，不能包含 `..`，长度 ≤ 64。
-- `type`：只能是 `theme` 或 `prompt`。
+- `type`：只能是 `theme`、`prompt` 或 `sticker-pack`。
 - `version`：至少两段数字（`1.0`、`1.2.3`），同 id 升级必须递增。
-- `entry`：`type=theme` 时填 `theme` 字段，`type=prompt` 时填 `prompt` 字段，值为包内相对文件名。
+- `entry`：`type=theme` 时填 `theme` 字段，`type=prompt` 时填 `prompt` 字段，`type=sticker-pack` 时填 `stickerPack` 字段，值为包内相对文件名。
 
 ## theme.json（主题包入口）
 
@@ -111,6 +112,32 @@
 - `rules`：字符串或字符串数组（数组会按行拼接），必填且非空。
 - `order`：可选整数，控制规则在提示词里的拼接顺序，越大越靠后。
 - `description`：可选。
+
+## sticker.json（表情包入口，sticker-pack）
+
+标签随包离线分发、导入即用、用户可改；应用运行时只做纯文本标签检索（按情绪/场景/关键词打分 + 随机去重），不做任何自动/视觉打标。
+
+```json
+{
+  "name": "云朵精灵",
+  "description": "白色小云朵精灵贴纸",
+  "stickers": [
+    {
+      "file": "happy.png",
+      "name": "开心",
+      "emotion": ["开心", "高兴"],
+      "scene": ["庆祝", "日常"],
+      "keywords": ["耶", "好耶"],
+      "group": "日常"
+    }
+  ]
+}
+```
+
+- `name`：表情包名，1~40 字符，必填。
+- `stickers`：1~60 张；每张 `file` 为包内图片相对路径（根目录扁平或 `assets/` 一层，`png/jpg/jpeg/webp/gif`，单图 ≤ 2 MB），`name` 为 1~20 字符。
+- `emotion` / `scene` / `keywords`：可选字符串数组，检索权重依次为 情绪×3 / 场景×2 / 关键词×1；单个标签 ≤ 12 字，每张贴纸每类 ≤ 10 个。没打标的贴纸存得进但检索不到。
+- `group`：可选分组名。
 
 ## registry.json（CI 生成，供了解格式）
 

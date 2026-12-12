@@ -36,6 +36,7 @@
 - `type`：只能是 `theme`、`prompt` 或 `sticker-pack`。
 - `version`：至少两段数字（`1.0`、`1.2.3`），同 id 升级必须递增。
 - `entry`：`type=theme` 时填 `theme` 字段，`type=prompt` 时填 `prompt` 字段，`type=sticker-pack` 时填 `stickerPack` 字段，值为包内相对文件名。
+- **字段白名单（未知键一律拒收）**：`plugin.json` 只允许 `id / name / version / type / minAppVersion / author / homepage / description / entry / permissions` 这 10 个键，与应用端安装校验一致；任何多余字段（如 `tags`、`icon`、`keywords`）都会被校验 CLI 与应用端直接拒绝，想标注分类请写进 `description`。
 
 ## theme.json（主题包入口）
 

@@ -49,6 +49,9 @@ $ComponentGroups = @{
 $ComponentSlotKeys = @('id', 'visible', 'order', 'size', 'color', 'radius')
 # 可调参数声明键（2026-12-12 契约扩展，与 theme.rs 的 PARAM_DECL_KEYS 一致）
 $ParamDeclKeys = @('key', 'label', 'desc', 'type', 'target', 'default', 'min', 'max', 'step', 'options')
+# plugin.json 键白名单：与 src-tauri/src/plugin/mod.rs 的 read_manifest 保持一致（改动需多处同步）
+# 2026-12-12：补齐本校验（此前漏拦，插件包带 tags 被应用端拒装）
+$ManifestKeys = @('id', 'name', 'version', 'type', 'minAppVersion', 'author', 'homepage', 'description', 'entry', 'permissions')
 $ForbiddenSnippets = @('url(', 'javascript:', 'expression', 'position', 'z-index', 'transform')
 # 资源文件可放根目录或 assets/ 一层子目录（与 src-tauri/src/plugin/mod.rs 的 check_archive_entry 一致）
 $AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|sticker\.json|README\.md|(assets/)?[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
@@ -72,6 +75,9 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
     } catch {
         Fail "$id : plugin.json 不是合法 JSON"
         continue
+    }
+    foreach ($mk in ($m.PSObject.Properties.Name)) {
+        if ($mk -notin $ManifestKeys) { Fail "$id : plugin.json 不支持字段「$mk」（只允许 $($ManifestKeys -join ' / ')）" }
     }
 
     if ($m.id -ne $id) { Fail "$id : plugin.json 的 id 必须与目录名一致（当前 $($m.id)）" }

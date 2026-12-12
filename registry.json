@@ -1,6 +1,6 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-12T09:41:11Z",
+  "updated": "2026-12-12T10:11:09Z",
   "plugins": [
     {
       "id": "cloud-sprite-daily",
@@ -183,12 +183,12 @@
     {
       "id": "soft-glow-theme",
       "name": "柔光主题",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "theme",
       "author": "絮语社区",
       "description": "絮蓝柔光：雾蓝渐变聊天背景、大圆角气泡、可调布局与按钮，内置 10 项可视化参数，插件作者改包即可换风格。",
       "homepage": "",
-      "downloadUrl": "https://xuyu.lxi.be/dist/soft-glow-theme-1.0.0.xuyu-plugin",
+      "downloadUrl": "https://xuyu.lxi.be/dist/soft-glow-theme-1.0.1.xuyu-plugin",
       "image": "https://xuyu.lxi.be/previews/soft-glow-theme.jpg",
       "preview": {
         "colors": {

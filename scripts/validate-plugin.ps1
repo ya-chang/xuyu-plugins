@@ -25,6 +25,9 @@ $MotionPresets = @{
     'background-flow' = @('none', 'aurora', 'sheen', 'scan', 'drift', 'mist')
     'speed'           = @('slow', 'normal', 'fast')
 }
+# plugin.json 键白名单：与 src-tauri/src/plugin/mod.rs 的 read_manifest 保持一致（改动需多处同步）
+# 2026-12-12：补齐本校验（此前漏拦，插件包带 tags 被应用端拒装）
+$ManifestKeys = @('id', 'name', 'version', 'type', 'minAppVersion', 'author', 'homepage', 'description', 'entry', 'permissions')
 # 布局白名单（2026-12-12 契约扩展）：px 键按区间校验，density 三档枚举（与 theme.rs 一致）
 $LayoutKeys = @('sidebar-width', 'sidebar-gap', 'list-gap', 'list-item-radius', 'density')
 $LayoutPxRanges = @{
@@ -60,6 +63,9 @@ function Test-PluginDir([string]$dir, [string]$expectId) {
     } catch {
         Fail "plugin.json 不是合法 JSON"
         return
+    }
+    foreach ($mk in ($m.PSObject.Properties.Name)) {
+        if ($mk -notin $ManifestKeys) { Fail "plugin.json 不支持字段「$mk」（只允许 $($ManifestKeys -join ' / ')）" }
     }
 
     if ($expectId -and $m.id -ne $expectId) { Fail "plugin.json 的 id 必须与目录名一致（当前 $($m.id)）" }

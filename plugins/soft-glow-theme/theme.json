@@ -1,0 +1,162 @@
+{
+  "name": "柔光",
+  "description": "絮蓝柔光：雾蓝渐变背景 + 大圆角气泡 + 可调布局/按钮/密度，全部参数可在插件中心「调参」里可视化修改并持久化。",
+  "colors": {
+    "primary-color": "#5B6CE8",
+    "primary-hover": "#4A5AD4",
+    "bg-primary": "#FAFBFF",
+    "bg-secondary": "#EEF1FB",
+    "bg-hover": "#E4E9F8",
+    "bg-nav": "#252B48",
+    "bg-nav-hover": "#303862",
+    "bg-nav-active": "#3E4877",
+    "text-primary": "#232A45",
+    "text-secondary": "#7A85A6",
+    "text-link": "#4A6FE3",
+    "border-color": "#D8DFF2",
+    "bubble-self": "#DCE3FB",
+    "bubble-other": "#FFFFFF",
+    "unread-badge": "#5B6CE8",
+    "typing-color": "#8B96B8"
+  },
+  "metrics": {
+    "message-gap": "10px",
+    "bubble-radius": "18px",
+    "bubble-padding": "12px"
+  },
+  "motion": {
+    "bubble-enter": "settle",
+    "toggle": "soft",
+    "background-flow": "mist",
+    "speed": "normal"
+  },
+  "layout": {
+    "sidebar-width": "272px",
+    "sidebar-gap": "10px",
+    "list-gap": "6px",
+    "list-item-radius": "12px",
+    "density": "relaxed"
+  },
+  "components": {
+    "toolbar": [
+      { "id": "emoji", "visible": true, "order": 1, "size": "21px", "color": "#5B6CE8", "radius": "10px" },
+      { "id": "sticker", "visible": true, "order": 2, "size": "21px", "color": "#5B6CE8", "radius": "10px" },
+      { "id": "red-packet", "visible": true, "order": 3, "size": "21px", "color": "#5B6CE8", "radius": "10px" },
+      { "id": "file", "visible": false },
+      { "id": "history", "visible": true, "order": 4, "size": "21px", "color": "#7A85A6", "radius": "10px" }
+    ],
+    "actionRow": [
+      { "id": "send", "visible": true, "order": 1, "size": "18px", "color": "#FFFFFF", "radius": "10px" }
+    ]
+  },
+  "params": [
+    {
+      "key": "bubble-radius",
+      "label": "气泡圆角",
+      "desc": "聊天气泡的圆角半径，越大越圆润",
+      "type": "number",
+      "target": "metrics.bubble-radius",
+      "default": "18px",
+      "min": "8px",
+      "max": "28px",
+      "step": "1px"
+    },
+    {
+      "key": "bubble-padding",
+      "label": "气泡内边距",
+      "desc": "气泡文字到边缘的留白",
+      "type": "number",
+      "target": "metrics.bubble-padding",
+      "default": "12px",
+      "min": "6px",
+      "max": "20px",
+      "step": "1px"
+    },
+    {
+      "key": "message-gap",
+      "label": "消息间距",
+      "desc": "相邻消息之间的垂直间距",
+      "type": "number",
+      "target": "metrics.message-gap",
+      "default": "10px",
+      "min": "4px",
+      "max": "20px",
+      "step": "1px"
+    },
+    {
+      "key": "sidebar-width",
+      "label": "侧栏宽度",
+      "desc": "会话列表侧栏的宽度",
+      "type": "number",
+      "target": "layout.sidebar-width",
+      "default": "272px",
+      "min": "220px",
+      "max": "360px",
+      "step": "2px"
+    },
+    {
+      "key": "list-gap",
+      "label": "列表行间距",
+      "desc": "会话列表条目之间的间距",
+      "type": "number",
+      "target": "layout.list-gap",
+      "default": "6px",
+      "min": "0px",
+      "max": "16px",
+      "step": "1px"
+    },
+    {
+      "key": "list-item-radius",
+      "label": "列表条目圆角",
+      "desc": "会话列表条目的圆角半径",
+      "type": "number",
+      "target": "layout.list-item-radius",
+      "default": "12px",
+      "min": "0px",
+      "max": "20px",
+      "step": "1px"
+    },
+    {
+      "key": "density",
+      "label": "整体密度",
+      "desc": "紧凑 / 舒适 / 宽松三档间距密度",
+      "type": "enum",
+      "target": "layout.density",
+      "default": "relaxed",
+      "options": ["compact", "cozy", "relaxed"]
+    },
+    {
+      "key": "accent",
+      "label": "主题强调色",
+      "desc": "按钮、徽标与高亮使用的主色",
+      "type": "color",
+      "target": "colors.primary-color",
+      "default": "#5B6CE8"
+    },
+    {
+      "key": "bubble-tint",
+      "label": "自己气泡颜色",
+      "desc": "自己发送的消息气泡底色",
+      "type": "color",
+      "target": "colors.bubble-self",
+      "default": "#DCE3FB"
+    },
+    {
+      "key": "speed",
+      "label": "动效速度",
+      "desc": "气泡入场与切换动效的整体速度",
+      "type": "enum",
+      "target": "motion.speed",
+      "default": "normal",
+      "options": ["slow", "normal", "fast"]
+    }
+  ],
+  "background": {
+    "chat": "chat-bg.jpg"
+  },
+  "bubble": {
+    "self": { "image": "bubble-self.png", "slice": 16, "width": 28 },
+    "other": { "image": "bubble-other.png", "slice": 16, "width": 28 }
+  },
+  "font": { "family": "Sora", "file": "font.woff2" }
+}

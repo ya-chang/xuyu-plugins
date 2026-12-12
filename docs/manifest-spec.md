@@ -86,12 +86,26 @@
 - `colors` 键只允许这 16 个：`primary-color / primary-hover / bg-primary / bg-secondary / bg-hover / bg-nav / bg-nav-hover / bg-nav-active / text-primary / text-secondary / text-link / border-color / bubble-self / bubble-other / unread-badge / typing-color`。
 - `metrics` 键只允许 3 个：`message-gap / bubble-radius / bubble-padding`，值必须是 `数字+px`。
 - `motion` 可选（需 絮语 Xuyu 1.4.1+，老版本装不了时请检查 `minAppVersion`）：**只能点名预设，不能写 CSS**。四个键各自只允许一组固定值：
-  - `bubble-enter`（气泡浮现）：`none / fade-rise / jelly / glass-float / pop`
-  - `toggle`（开关微交互）：`default / apple / jelly / glass / metal / cyber`
-  - `background-flow`（背景流光）：`none / aurora / sheen / scan / drift`
+  - `bubble-enter`（气泡浮现）：`none / fade-rise / jelly / glass-float / pop / settle`
+  - `toggle`（开关微交互）：`default / apple / jelly / glass / metal / cyber / soft`
+  - `background-flow`（背景流光）：`none / aurora / sheen / scan / drift / mist`
   - `speed`（节奏）：`slow / normal / fast`
   不写 `motion` 或写 `none` = 不动效，完全向后兼容。
-- `background` / `bubble` / `font` 可选，引用的文件必须在包内。气泡图是九宫格 PNG（`slice` 为图上的边框像素宽，`width` 为渲染边框宽，40~600）；字体只支持 `woff2`。
+- `layout` 可选（需 絮语 Xuyu 2.0.0+，2026-12-12 契约扩展）：布局规则，只接受数据值：
+  - `sidebar-width`：160px~480px；`sidebar-gap` / `list-gap` / `list-item-radius`：0px~32px，均为 `数字+px`
+  - `density`：`compact / cozy / relaxed` 三档密度预设
+- `components` 可选（需 絮语 Xuyu 2.0.0+，2026-12-12 契约扩展）：**固定按钮宇宙内的增删改**，分两组：
+  - `toolbar`（输入框上方工具栏）槽位：`emoji / sticker / red-packet / file / history`
+  - `actionRow`（发送行）槽位：`send`
+  每个槽位字段：`id`（必填，白名单内）、`visible`（显隐）、`order`（0~99 排序）、`size`（12px~48px 图标大小）、`color`（合法色值）、`radius`（0px~24px 圆角）。数量不得超过该组槽位总数，`id` 不可重复。未知分组、未知槽位、未知字段一律拒收。
+- `params` 可选（需 絮语 Xuyu 2.0.0+，2026-12-12 契约扩展）：可调参数声明，上限 16 条，用户在插件中心「调参」里可视化修改并持久化。每条字段：
+  - `key`：小写短横线，1~32 字符，全包唯一；`label` 1~40 字；`desc` ≤ 120 字（可选）
+  - `type`：`number / enum / color`，必须与目标段匹配（`colors` 段只能 `color`，其余段不能 `color`）
+  - `target`：`colors.<键> / metrics.<键> / layout.<键> / motion.<键>`，只能指向对应段的白名单键
+  - `number`：`default / min / max / step` 均为 `数字+px`，`min < max`，且 `default` 与 `min~max` 都必须落在目标键允许区间内
+  - `enum`：`options` 2~8 项，取值必须在目标键预设内，`default` 必须在 `options` 之内
+  - `color`：`default` 为合法色值（hex / rgb / rgba / hsl / hsla）
+- `background` / `bubble` / `font` 可选，引用的文件必须在包内。气泡图是九宫格 PNG（`slice` 为图上的边框像素宽 1~64，`width` 为渲染边框宽 1~600，默认 24）；字体只支持 `woff2`。
 - 资源文件（图片/字体）放**根目录**或 `assets/` 一层子目录（如 `assets/chat-bg.png`）均可；隐藏文件、多级目录、白名单之外的扩展名一律拒收。
 - 任何值包含 `url(`、`javascript:`、`expression`、`position`、`z-index`、`transform` 会被直接拒绝。
 
@@ -166,5 +180,5 @@
 
 - `image`：可选，插件预览图 URL。`build-registry.ps1` 检测到仓库 `previews/<id>.jpg|png|webp` 时自动写入，
   客户端插件卡片 / 详情弹窗与 `market.html` 都用它做封面；图片加载失败会按 LXI → raw → GitHub Pages 换镜像。
-- `preview`：主题包的装前预览快照（色板 / 尺寸 / 动效），由 CI 从 `theme.json` 提取。
+- `preview`：主题包的装前预览快照（色板 / 尺寸 / 动效 / 布局），由 CI 从 `theme.json` 提取，`layout` 为 2026-12-12 起新增的快照段。
 

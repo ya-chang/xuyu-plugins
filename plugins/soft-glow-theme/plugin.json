@@ -1,0 +1,12 @@
+{
+  "id": "soft-glow-theme",
+  "name": "柔光主题",
+  "type": "theme",
+  "version": "1.0.0",
+  "author": "絮语社区",
+  "description": "絮蓝柔光：雾蓝渐变聊天背景、大圆角气泡、可调布局与按钮，内置 10 项可视化参数，插件作者改包即可换风格。",
+  "minAppVersion": "2.0.0-rc.1",
+  "entry": { "theme": "theme.json" },
+  "permissions": [],
+  "tags": ["主题", "美化", "可调参数", "布局", "动效"]
+}

@@ -1,6 +1,6 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-12T07:51:15Z",
+  "updated": "2026-12-12T09:40:25Z",
   "plugins": [
     {
       "id": "cloud-sprite-daily",
@@ -177,6 +177,55 @@
           "toggle": "apple",
           "background-flow": "none",
           "speed": "normal"
+        }
+      }
+    },
+    {
+      "id": "soft-glow-theme",
+      "name": "柔光主题",
+      "version": "1.0.0",
+      "type": "theme",
+      "author": "絮语社区",
+      "description": "絮蓝柔光：雾蓝渐变聊天背景、大圆角气泡、可调布局与按钮，内置 10 项可视化参数，插件作者改包即可换风格。",
+      "homepage": "",
+      "downloadUrl": "https://xuyu.lxi.be/dist/soft-glow-theme-1.0.0.xuyu-plugin",
+      "image": "https://xuyu.lxi.be/previews/soft-glow-theme.jpg",
+      "preview": {
+        "colors": {
+          "primary-color": "#5B6CE8",
+          "primary-hover": "#4A5AD4",
+          "bg-primary": "#FAFBFF",
+          "bg-secondary": "#EEF1FB",
+          "bg-hover": "#E4E9F8",
+          "bg-nav": "#252B48",
+          "bg-nav-hover": "#303862",
+          "bg-nav-active": "#3E4877",
+          "text-primary": "#232A45",
+          "text-secondary": "#7A85A6",
+          "text-link": "#4A6FE3",
+          "border-color": "#D8DFF2",
+          "bubble-self": "#DCE3FB",
+          "bubble-other": "#FFFFFF",
+          "unread-badge": "#5B6CE8",
+          "typing-color": "#8B96B8"
+        },
+        "metrics": {
+          "message-gap": "10px",
+          "bubble-radius": "18px",
+          "bubble-padding": "12px"
+        },
+        "motion": {
+          "bubble-enter": "settle",
+          "toggle": "soft",
+          "background-flow": "mist",
+          "speed": "normal"
+        },
+        "layout": {
+          "sidebar-width": "272px",
+          "sidebar-gap": "10px",
+          "list-gap": "6px",
+          "list-item-radius": "12px",
+          "density": "relaxed"
         }
       }
     },

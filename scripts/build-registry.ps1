@@ -24,13 +24,31 @@ $ColorKeys = @(
     'text-link', 'border-color', 'bubble-self', 'bubble-other', 'unread-badge', 'typing-color'
 )
 $MetricKeys = @('message-gap', 'bubble-radius', 'bubble-padding')
-# 动效白名单：与 src-tauri/src/plugin/theme.rs 的 MOTION_PRESETS、前端 pluginTheme.ts 保持一致（改动需三处同步）
+# 动效白名单：与 src-tauri/src/plugin/theme.rs 的 MOTION_PRESETS、前端 pluginTheme.ts 保持一致（改动需多处同步）
+# 2026-12-12 契约扩展（只增不改）：bubble-enter 增 settle、toggle 增 soft、background-flow 增 mist
 $MotionPresets = @{
-    'bubble-enter'    = @('none', 'fade-rise', 'jelly', 'glass-float', 'pop')
-    'toggle'          = @('default', 'apple', 'jelly', 'glass', 'metal', 'cyber')
-    'background-flow' = @('none', 'aurora', 'sheen', 'scan', 'drift')
+    'bubble-enter'    = @('none', 'fade-rise', 'jelly', 'glass-float', 'pop', 'settle')
+    'toggle'          = @('default', 'apple', 'jelly', 'glass', 'metal', 'cyber', 'soft')
+    'background-flow' = @('none', 'aurora', 'sheen', 'scan', 'drift', 'mist')
     'speed'           = @('slow', 'normal', 'fast')
 }
+# 布局白名单（2026-12-12 契约扩展）：px 键按区间校验，density 三档枚举（与 theme.rs 一致）
+$LayoutKeys = @('sidebar-width', 'sidebar-gap', 'list-gap', 'list-item-radius', 'density')
+$LayoutPxRanges = @{
+    'sidebar-width'     = @(160, 480)
+    'sidebar-gap'       = @(0, 32)
+    'list-gap'          = @(0, 32)
+    'list-item-radius'  = @(0, 32)
+}
+$DensityPresets = @('compact', 'cozy', 'relaxed')
+# 组件槽位白名单（2026-12-12 契约扩展）：固定按钮宇宙内增删改（与 theme.rs 一致）
+$ComponentGroups = @{
+    'toolbar'   = @('emoji', 'sticker', 'red-packet', 'file', 'history')
+    'actionRow' = @('send')
+}
+$ComponentSlotKeys = @('id', 'visible', 'order', 'size', 'color', 'radius')
+# 可调参数声明键（2026-12-12 契约扩展，与 theme.rs 的 PARAM_DECL_KEYS 一致）
+$ParamDeclKeys = @('key', 'label', 'desc', 'type', 'target', 'default', 'min', 'max', 'step', 'options')
 $ForbiddenSnippets = @('url(', 'javascript:', 'expression', 'position', 'z-index', 'transform')
 # 资源文件可放根目录或 assets/ 一层子目录（与 src-tauri/src/plugin/mod.rs 的 check_archive_entry 一致）
 $AllowedFilePattern = '^(plugin\.json|theme\.json|prompt\.json|sticker\.json|README\.md|(assets/)?[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif|ttf|otf|woff2?))$'
@@ -90,6 +108,103 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
             foreach ($k in ($t.motion.PSObject.Properties.Name)) {
                 if (-not $MotionPresets.ContainsKey($k)) { Fail "$id : motion 不允许的键 $k" }
                 elseif ([string]$t.motion.$k -notin $MotionPresets[$k]) { Fail "$id : motion.$k 的值「$($t.motion.$k)」不在预设内" }
+            }
+        }
+        # 布局（2026-12-12 契约扩展）：键白名单 + px 区间 + density 枚举
+        if ($t.layout) {
+            foreach ($k in ($t.layout.PSObject.Properties.Name)) {
+                if ($k -notin $LayoutKeys) { Fail "$id : layout 不允许的键 $k"; continue }
+                $v = [string]$t.layout.$k
+                if ($k -eq 'density') {
+                    if ($v -notin $DensityPresets) { Fail "$id : layout.density 的值「$v」不在预设内（compact / cozy / relaxed）" }
+                } elseif ($v -notmatch '^\d+(\.\d+)?px$') {
+                    Fail "$id : layout.$k 必须是数字+px"
+                } else {
+                    $num = [double]($v -replace 'px$', '')
+                    $range = $LayoutPxRanges[$k]
+                    if ($num -lt $range[0] -or $num -gt $range[1]) { Fail "$id : layout.$k 必须在 $($range[0])px~$($range[1])px 之间" }
+                }
+            }
+        }
+        # 组件（2026-12-12 契约扩展）：固定槽位宇宙内增删改，样式按数据值白名单
+        if ($t.components) {
+            foreach ($g in ($t.components.PSObject.Properties.Name)) {
+                if (-not $ComponentGroups.ContainsKey($g)) { Fail "$id : components 不允许的分组 $g"; continue }
+                $slots = @($t.components.$g)
+                if ($slots.Count -gt $ComponentGroups[$g].Count) { Fail "$id : components.$g 槽位数量超过上限" }
+                $seen = @()
+                foreach ($slot in $slots) {
+                    foreach ($sk in ($slot.PSObject.Properties.Name)) {
+                        if ($sk -notin $ComponentSlotKeys) { Fail "$id : components.$g 槽位不支持字段 $sk" }
+                    }
+                    $sid = [string]$slot.id
+                    if ($sid -notin $ComponentGroups[$g]) { Fail "$id : components.$g 的槽位「$sid」不在白名单内（$($ComponentGroups[$g] -join ' / ')）"; continue }
+                    if ($seen -contains $sid) { Fail "$id : components.$g 的槽位「$sid」重复" }
+                    $seen += $sid
+                    if ($null -ne $slot.order -and ([int]$slot.order -lt 0 -or [int]$slot.order -gt 99)) { Fail "$id : components.$g 槽位「$sid」order 必须在 0~99" }
+                    if ($null -ne $slot.size -and ([string]$slot.size -notmatch '^\d+(\.\d+)?px$' -or [double](([string]$slot.size) -replace 'px$', '') -lt 12 -or [double](([string]$slot.size) -replace 'px$', '') -gt 48)) { Fail "$id : components.$g 槽位「$sid」size 必须是 12px~48px" }
+                    if ($null -ne $slot.radius -and ([string]$slot.radius -notmatch '^\d+(\.\d+)?px$' -or [double](([string]$slot.radius) -replace 'px$', '') -lt 0 -or [double](([string]$slot.radius) -replace 'px$', '') -gt 24)) { Fail "$id : components.$g 槽位「$sid」radius 必须是 0px~24px" }
+                    if ($null -ne $slot.color -and [string]$slot.color -notmatch '^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\([0-9.,%\s]+\))$') { Fail "$id : components.$g 槽位「$sid」color 不合法" }
+                }
+            }
+        }
+        # 可调参数（2026-12-12 契约扩展）：声明 key/label/说明/类型/默认值/范围，取值必须落回白名单
+        if ($t.params) {
+            $params = @($t.params)
+            if ($params.Count -gt 16) { Fail "$id : params 数量超过上限（16）" }
+            $seenKeys = @()
+            foreach ($p in $params) {
+                foreach ($pk in ($p.PSObject.Properties.Name)) {
+                    if ($pk -notin $ParamDeclKeys) { Fail "$id : params 条目不支持字段 $pk" }
+                }
+                $pk2 = [string]$p.key
+                if ($pk2 -notmatch '^[a-z][a-z0-9-]{0,31}$') { Fail "$id : params.key 不合法：$pk2"; continue }
+                if ($seenKeys -contains $pk2) { Fail "$id : params.key 重复：$pk2"; continue }
+                $seenKeys += $pk2
+                if ([string]::IsNullOrWhiteSpace($p.label) -or ([string]$p.label).Length -gt 40) { Fail "$id : params.$pk2 的 label 必须为 1~40 字符" }
+                if (([string]$p.desc).Length -gt 120) { Fail "$id : params.$pk2 的 desc 超长" }
+                $target = [string]$p.target
+                if ($target -notmatch '^(colors|metrics|layout|motion)\.[a-z-]+$') { Fail "$id : params.$pk2 的 target 不合法：$target"; continue }
+                $section, $tkey = $target -split '\.', 2
+                $targetOk = switch ($section) {
+                    'colors' { $tkey -in $ColorKeys }
+                    'metrics' { $tkey -in $MetricKeys }
+                    'layout' { $tkey -in $LayoutKeys }
+                    'motion' { $MotionPresets.ContainsKey($tkey) }
+                    default { $false }
+                }
+                if (-not $targetOk) { Fail "$id : params.$pk2 的 target「$target」不在白名单内"; continue }
+                $ptype = [string]$p.type
+                if ($ptype -notin @('number', 'enum', 'color')) { Fail "$id : params.$pk2 的 type 只能是 number / enum / color"; continue }
+                if ($section -eq 'colors' -and $ptype -ne 'color') { Fail "$id : params.$pk2 指向 colors 时 type 必须是 color" }
+                if ($section -ne 'colors' -and $ptype -eq 'color') { Fail "$id : params.$pk2 的 type 与 target 段不匹配" }
+                if ($ptype -eq 'color' -and [string]$p.default -notmatch '^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\([0-9.,%\s]+\))$') { Fail "$id : params.$pk2 的 default 不是合法颜色" }
+                if ($ptype -eq 'number') {
+                    if ([string]$p.default -notmatch '^\d+(\.\d+)?px$') { Fail "$id : params.$pk2 的 default 必须是数字+px" }
+                    if ($null -ne $p.min -and [string]$p.min -notmatch '^\d+(\.\d+)?px$') { Fail "$id : params.$pk2 的 min 必须是数字+px" }
+                    if ($null -ne $p.max -and [string]$p.max -notmatch '^\d+(\.\d+)?px$') { Fail "$id : params.$pk2 的 max 必须是数字+px" }
+                    if ($null -ne $p.min -and $null -ne $p.max -and [double](([string]$p.min) -replace 'px$', '') -ge [double](([string]$p.max) -replace 'px$', '')) { Fail "$id : params.$pk2 的 min 必须小于 max" }
+                    $lo = if ($null -ne $p.min) { [double](([string]$p.min) -replace 'px$', '') } elseif ($section -eq 'layout' -and $LayoutPxRanges.ContainsKey($tkey)) { [double]$LayoutPxRanges[$tkey][0] } else { 0 }
+                    $hi = if ($null -ne $p.max) { [double](([string]$p.max) -replace 'px$', '') } elseif ($section -eq 'layout' -and $LayoutPxRanges.ContainsKey($tkey)) { [double]$LayoutPxRanges[$tkey][1] } else { 9999 }
+                    if ([double](([string]$p.default) -replace 'px$', '') -lt $lo -or [double](([string]$p.default) -replace 'px$', '') -gt $hi) { Fail "$id : params.$pk2 的 default 必须落在 min~max 之内" }
+                    if ($section -eq 'layout' -and $LayoutPxRanges.ContainsKey($tkey)) {
+                        $range = $LayoutPxRanges[$tkey]
+                        if ($lo -lt [double]$range[0] -or $hi -gt [double]$range[1]) { Fail "$id : params.$pk2 的 min~max 必须落在 layout.$tkey 允许区间 $($range[0])~$($range[1]) 内" }
+                    }
+                }
+                if ($ptype -eq 'enum') {
+                    $options = @($p.options)
+                    if ($options.Count -lt 2 -or $options.Count -gt 8) { Fail "$id : params.$pk2 的 options 必须为 2~8 项"; continue }
+                    $presets = switch ($section) {
+                        'layout' { $DensityPresets }
+                        'motion' { $MotionPresets[$tkey] }
+                        default { @() }
+                    }
+                    foreach ($o in $options) {
+                        if ([string]$o -notin $presets) { Fail "$id : params.$pk2 的选项「$o」不在预设内" }
+                    }
+                    if ([string]$p.default -notin @($options | ForEach-Object { [string]$_ })) { Fail "$id : params.$pk2 的 default 必须在 options 之内" }
+                }
             }
         }
         $raw = Get-Content -LiteralPath $themePath -Raw
@@ -155,6 +270,14 @@ foreach ($dir in Get-ChildItem -LiteralPath $pluginsDir -Directory | Sort-Object
                 if ($MotionPresets.ContainsKey($k)) { $previewMotion[$k] = [string]$t.motion.$k }
             }
             if ($previewMotion.Count -gt 0) { $preview.motion = $previewMotion }
+        }
+        # 布局快照（2026-12-12 契约扩展）：装前预览也覆盖布局规则
+        if ($t.layout) {
+            $previewLayout = [ordered]@{}
+            foreach ($k in ($t.layout.PSObject.Properties.Name)) {
+                if ($k -in $LayoutKeys) { $previewLayout[$k] = [string]$t.layout.$k }
+            }
+            if ($previewLayout.Count -gt 0) { $preview.layout = $previewLayout }
         }
     }
 

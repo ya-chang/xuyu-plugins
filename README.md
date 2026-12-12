@@ -39,8 +39,8 @@ xuyu-plugins/
 
 ## 审核标准
 
-- **只收两类**：`theme`（主题包）和 `prompt`（提示词包）。不收任何可执行代码。
-- **主题包**只允许数据值（颜色、尺寸、包内图片/字体路径），不允许 CSS 文本、选择器、`position`/`z-index`/`transform` 等布局逃逸写法。
+- **只收三类**：`theme`（主题包）、`sticker-pack`（表情包）和 `prompt`（提示词包）。不收任何可执行代码。
+- **主题包**只允许数据值（颜色、尺寸、布局/组件规则、包内图片/字体路径），不允许 CSS 文本、选择器、`position`/`z-index`/`transform` 等布局逃逸写法；`layout` / `components` / `params`（可视化可调参数）为 2.0.0+ 扩展契约，格式见 [docs/manifest-spec.md](docs/manifest-spec.md)。
 - **提示词包**的 `rules` 必须非空，且不含违法违规、色情、仇恨或针对真实人物的恶意内容。
 - 描述与截图不得含广告导流或"微信"等第三方商标字眼（絮语有自己的品牌规范）。
 - 同 id 不允许被不同作者占用；升级请更新自己插件的 `version` 后重新 PR。

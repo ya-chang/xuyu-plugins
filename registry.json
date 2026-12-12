@@ -1,6 +1,6 @@
 {
   "name": "Xuyu 官方插件市场",
-  "updated": "2026-12-11T04:22:59Z",
+  "updated": "2026-12-12T07:46:35Z",
   "plugins": [
     {
       "id": "cloud-sprite-daily",
@@ -179,28 +179,6 @@
           "speed": "normal"
         }
       }
-    },
-    {
-      "id": "pep-talk-prompt",
-      "name": "元气打气",
-      "version": "1.0.0",
-      "type": "prompt",
-      "author": "絮语官方示例",
-      "description": "低落时给鼓励、开心时一起庆祝的元气陪伴风格。",
-      "homepage": "https://github.com/ya-chang/xuyu-plugins/tree/main/plugins/pep-talk-prompt",
-      "downloadUrl": "https://xuyu.lxi.be/dist/pep-talk-prompt-1.0.0.xuyu-plugin",
-      "image": "https://xuyu.lxi.be/previews/pep-talk-prompt.jpg"
-    },
-    {
-      "id": "slow-warm-prompt",
-      "name": "慢热陪伴",
-      "version": "1.0.0",
-      "type": "prompt",
-      "author": "絮语官方示例",
-      "description": "节奏更慢、更会倾听的陪伴型提示词规则。",
-      "homepage": "",
-      "downloadUrl": "https://xuyu.lxi.be/dist/slow-warm-prompt-1.0.0.xuyu-plugin",
-      "image": "https://xuyu.lxi.be/previews/slow-warm-prompt.jpg"
     },
     {
       "id": "starry-night-theme",

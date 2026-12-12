@@ -11,8 +11,8 @@
 ```
 xuyu-plugins/
 ├── plugins/            # 插件源码，每个插件一个目录（PR 提交到这里）
-│   ├── sunrise-theme/      # 官方示例：主题包
-│   └── slow-warm-prompt/   # 官方示例：提示词包
+│   ├── sunrise-theme/         # 官方示例：主题包
+│   └── cloud-sprite-daily/    # 官方示例：表情包
 ├── dist/               # 构建产物 <id>-<version>.xuyu-plugin（CI 自动生成，勿手改）
 ├── registry.json       # 市场清单（CI 自动生成，勿手改）
 ├── market.html         # 插件市场静态浏览页（分类 / 搜索），与 LXI 站点同内容
